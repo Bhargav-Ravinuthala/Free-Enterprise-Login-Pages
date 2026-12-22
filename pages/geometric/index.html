@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Geometric sign up</title>
+<meta name="description" content="Full-screen split sign-up page for a sample brand called Velora. A minimal form with underlined fields and a black button sits on white, beside a blue panel with bold geometric shapes in coral and pink and a laptop showing sample orders. Three dots switch between slides. A theme dropdown at the top right recolours the panel from presets or a custom colour. Also has log in and password reset views.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<style>
+@property --c{syntax:"<color>";inherits:true;initial-value:#2a52a5}
+@property --a{syntax:"<color>";inherits:true;initial-value:#f05d62}
+@property --p{syntax:"<color>";inherits:true;initial-value:#f8b3c6}
+:root{color-scheme:light;--d:color-mix(in srgb,var(--c) 80%,#08103a);--ink:#17181c;--mute:#63666e;--bad:#c4213a;--ease:cubic-bezier(.2,.7,.2,1);transition:--c .6s,--a .6s,--p .6s}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 Lato,Calibri,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:400;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){:root,*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:51fr 49fr}
+.side{position:relative;display:grid;grid-template-columns:minmax(0,430px);justify-content:center;align-content:center;padding:120px 28px 56px}
+.brand{position:absolute;left:clamp(28px,6.300vw,96px);top:clamp(28px,7vh,68px);display:flex;align-items:center;font-size:22px}
+.brand b{display:grid;place-items:center;width:44px;height:44px;margin-right:3px;background:#0f1122;color:#fff}
+h1{font-size:30px;text-align:center;line-height:1.2;margin-bottom:34px}
+.f{margin-bottom:26px}
+.f>label{display:block;font-size:15px;color:var(--mute)}
+.box{position:relative}
+.box input{width:100%;height:44px;padding:0 48px 0 0;border:0;border-bottom:1.5px solid #c9ccd3;border-radius:0;background:linear-gradient(var(--c),var(--c)) 0 100%/0 2px no-repeat;font-size:18px;outline:0;transition:background-size .35s var(--ease)}
+.box input::placeholder{color:#767a83;opacity:1}
+.box input:hover{border-color:#8f939d}
+.box input:focus{background-size:100% 2px;border-color:var(--c)}
+.box input[aria-invalid=true]{border-color:var(--bad)}
+#eye{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:var(--mute);display:grid;place-items:center}
+#eye:hover{color:var(--ink)}#eye[aria-pressed=false] .cut{display:none}
+.msg{font-size:14px;color:var(--bad);margin-top:6px}.msg:empty{display:none}
+.sub,.note{margin:0 0 24px;color:var(--mute);text-align:center}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 12px;margin:-14px 0 10px;font-size:15px;color:var(--mute)}
+.keep{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}.keep input{width:17px;height:17px;margin:0;accent-color:var(--ink)}
+.link{border:0;background:none;padding:0;min-height:44px;text-underline-offset:4px}.link:hover{text-decoration:underline}
+.go{width:100%;height:50px;border:0;border-radius:3px;background:#000;color:#fff;font-size:17px;transition:background .2s}
+.go:hover{background:#2b2d34}.go:active{background:#44474f}.go.busy{pointer-events:none;background:#44474f}
+.foot{margin:26px 0 0;text-align:center;color:var(--mute);font-size:15px}.foot .link{color:var(--ink);font-weight:700;margin-left:10px}
+.demo{margin:4px 0 0;text-align:center;font-size:13px;color:var(--mute);text-wrap:balance}
+</style>
+<main>
+  <section class="side" aria-label="Account">
+    <div class="brand"><b>Ve</b>lora</div>
+    <form id="form" novalidate>
+      <h1 id="fT">Create account</h1>
+      <p class="note" id="note" role="status" hidden></p>
+      <div class="f"><label for="user">Email</label><div class="box"><input id="user" type="email" autocomplete="username" placeholder="you@example.com" aria-describedby="uMsg"></div><div class="msg" id="uMsg" role="alert"></div></div>
+      <div class="f" id="rowPass"><label for="password">Password</label><div class="box"><input id="password" type="password" autocomplete="new-password" placeholder="Enter your password" aria-describedby="pMsg"><button id="eye" type="button" aria-label="Show password" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" aria-hidden="true"><path d="M2 11s3.200-6 9-6 9 6 9 6-3.200 6-9 6-9-6-9-6Z"/><circle cx="11" cy="11" r="2.700"/><path class="cut" d="M3.500 3.500l15 15"/></svg></button></div><div class="msg" id="pMsg" role="alert"></div></div>
+      <div class="row" id="rowKeep" hidden><label class="keep"><input id="keep" type="checkbox">Remember me</label><button class="link" type="button" id="forgot">Forgot password?</button></div>
+      <button class="go" id="go">Sign up</button>
+      <p class="foot"><span id="ask">Already have an account?</span><button class="link" type="button" id="swap">Log in here</button></p>
+      <p class="demo" id="demo">Demo: any details work. On log in, use <b>wrong</b> as the password to see an error.</p>
+    </form>
+    <div id="done" hidden><h1 id="dT" tabindex="-1" style="outline:0;margin-bottom:10px">Account created</h1><p class="sub">This is where your workspace would open.</p><button class="go" id="again" type="button">Back to log in</button></div>
+  </section>
+
+<style>
+.show{position:relative;overflow:hidden;container-type:size;background:var(--c);color:#fff;text-align:center}
+#art{position:absolute;left:0;top:0;width:100%;height:64%}
+.lap{position:absolute;left:50%;top:33cqh;width:min(66cqw,72cqh);transform:translateX(-50%);font-size:min(1cqw,1.09cqh)}
+.scr{aspect-ratio:1.560;padding:2.100em 2.300em 2.600em;border-radius:1.800em 1.800em 0 0;background:linear-gradient(#fdfdfe,#e9ebef);box-shadow:0 0 0 .12em #d3d6dc,0 2.500em 5em -1em rgb(5 12 45/.42)}
+.scr>div{position:relative;height:100%;overflow:hidden;background:#fff;color:#17181c;text-align:left}
+.lap::after{content:"";display:block;height:1.700em;margin:0 -7.500em;border-radius:.25em .25em 2.500em 2.500em/.25em .25em 1.400em 1.400em;background:linear-gradient(#f7f8fa,#c5c9d1 60%,#989da8);box-shadow:0 1.800em 2.500em -.8em rgb(5 12 45/.45)}
+.pg{position:absolute;inset:0;padding:1.800em 2.400em;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}.pg.on{visibility:visible;opacity:1;transition:opacity .3s}
+.nav{display:flex;align-items:center;gap:1.500em;padding-bottom:1.200em;border-bottom:.1em solid #e6e8ed}.nav b{width:2.200em;height:2.200em;background:#0f1122}.nav i{height:.7em;width:6em;border-radius:.4em;background:#e3e6eb}.nav i:nth-of-type(1){margin-right:auto;width:13em}
+.pg h3{margin:0;font-size:1.900em;font-weight:700}
+.tt{display:flex;justify-content:space-between;align-items:center;padding:1.100em 0}.tt span{font-size:1.250em;padding:.35em 1em;background:#17181c;color:#fff}
+.o{display:grid;grid-template-columns:3.600em 1fr 7.500em 7em;gap:1.500em;align-items:center;padding:.52em 0;border-top:.1em solid #eef0f3}.o svg{display:block;width:3.600em;height:2.600em}
+.o span{font-size:1.350em;white-space:nowrap}.o em{font-style:normal;font-size:1.150em;text-align:center;border-radius:.3em;padding:.12em 0}.o small{font-size:1.200em;color:#63666e;text-align:right}
+.trk{display:flex;justify-content:space-between;margin:5em 2em 0;position:relative}.trk::before{content:"";position:absolute;left:3em;right:3em;top:1.300em;height:.4em;background:linear-gradient(90deg,var(--c) 66%,#dfe2e8 66%)}
+.trk div{position:relative;display:grid;justify-items:center;gap:1em}.trk i{width:3em;height:3em;border-radius:50%;background:var(--c);border:.5em solid #fff;box-shadow:0 0 0 .2em var(--c)}.trk div:last-child i{background:#fff;box-shadow:0 0 0 .2em #cfd3db}.trk span{font-size:1.400em}
+.eta{margin:3.500em 2em 0;padding:1.500em 2em;background:color-mix(in srgb,var(--p) 40%,#fff);font-size:1.200em}.eta b{display:block;font-size:1.400em}
+.bars{display:flex;align-items:flex-end;gap:2.400em;height:21em;padding:1em 1em 0;border-bottom:.1em solid #d8dbe1}.bars i{flex:1;height:var(--h);background:var(--c)}.bars i:nth-child(3n){background:var(--a)}.bars i:nth-child(3n+2){background:var(--p)}
+.txt{position:absolute;left:0;right:0;top:calc(33cqh + min(44cqw,48cqh) + 5cqh);display:grid;padding:0 24px}
+.txt>div{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}.txt>div.on{visibility:visible;opacity:1;transition:opacity .3s}
+h2{font-size:clamp(26px,2.300vw,36px);font-weight:300;line-height:1.200;margin-bottom:8px}.txt p{margin:0;font-size:17px}
+.nums{position:absolute;left:0;right:0;bottom:2.200cqh;display:flex;justify-content:center}
+.nums button{width:30px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}.nums button::before{content:"";width:11px;height:11px;border-radius:50%;background:#fff;opacity:.45;transition:opacity .2s}.nums button:hover::before{opacity:.75}.nums [aria-current=true]::before{opacity:1!important}
+.nums :focus-visible{outline-color:#fff;outline-offset:-4px}
+.theme{position:absolute;z-index:9;top:26px;right:28px}
+#themeBtn{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px 0 12px;border:0;border-radius:4px;background:#fff;font-size:15px;box-shadow:0 0 0 1px rgb(15 17 34/.12),0 6px 18px rgb(5 12 45/.22)}
+.sw{flex:none;width:18px;height:18px;border-radius:50%;background:var(--s)}
+.sw.any{background:conic-gradient(#e5484d,#f5a524,#30a46c,#0091ff,#8e4ec6,#e5484d)}
+#themeBtn svg{transition:transform .25s var(--ease)}#themeBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#menu{position:absolute;right:0;top:50px;width:216px;padding:6px;border-radius:6px;background:#fff;box-shadow:0 24px 60px rgb(5 12 45/.42);visibility:hidden;opacity:0;transform:translateY(-6px);transition:transform .2s var(--ease),opacity .15s,visibility 0s .2s}
+#menu.open{visibility:visible;opacity:1;transform:none;transition:transform .25s var(--ease),opacity .15s}
+#menu button,#menu label{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:4px;background:none;font-size:15px;text-align:left;cursor:pointer}
+#menu :is(button,label):hover{background:#f1f2f5}#menu label:focus-within{outline:2px solid var(--c)}
+#menu .tick{margin-left:auto;visibility:hidden}#menu [aria-checked=true] .tick{visibility:inherit}
+#menu input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+@media(max-width:860px){
+  main{grid-template-columns:1fr}.side{padding:120px 24px 40px}.brand{left:24px;top:24px}.theme{top:24px;right:20px}
+  .show{height:620px}
+}
+</style>
+  <section class="show" aria-label="What you can do">
+    <svg id="art" viewBox="0 0 800 560" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+    <div class="lap" aria-hidden="true"><div class="scr"><div>
+      <div class="pg on"><div class="nav"><b></b><i></i><i></i><i></i></div><div class="tt"><h3>Orders</h3><span>New order</span></div><div id="orders"></div></div>
+      <div class="pg"><div class="nav"><b></b><i></i><i></i><i></i></div><div class="tt"><h3>Desk lamp</h3><span>Details</span></div><div class="trk"><div><i></i><span>Packed</span></div><div><i></i><span>Sent</span></div><div><i></i><span>Nearby</span></div><div><i></i><span>Delivered</span></div></div><div class="eta"><b>Arriving today</b>Between 2 and 4 pm</div></div>
+      <div class="pg"><div class="nav"><b></b><i></i><i></i><i></i></div><div class="tt"><h3>Orders by month</h3><span>Export</span></div><div class="bars"><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:47%"></i><i style="--h:68%"></i><i style="--h:60%"></i><i style="--h:82%"></i><i style="--h:74%"></i><i style="--h:94%"></i></div></div>
+    </div></div></div>
+    <div class="txt" id="txt" aria-live="polite">
+      <div class="on"><h2>Check the status</h2><p>See where every online order is, in one list.</p></div>
+      <div><h2>Follow each delivery</h2><p>Know what has shipped and when it will arrive.</p></div>
+      <div><h2>See the bigger picture</h2><p>Compare your orders month by month.</p></div>
+    </div>
+    <div class="nums" id="nums"></div>
+  </section>
+  <div class="theme">
+    <button id="themeBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><span class="sw" id="curSw"></span><span id="curName">Blue</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg></button>
+    <div id="menu" role="menu" aria-label="Theme colour"></div>
+  </div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- themes: one base colour, every other shade is mixed from it in the CSS ---------- */
+const TH=[['Blue','#2a52a5'],['Teal','#0f6b75'],['Green','#1f6b4a'],['Purple','#5a3d9e'],['Plum','#8a2f63'],['Red','#b3323f'],['Rust','#a34a1c'],['Slate','#3d4a61']];
+// two partner colours for the shapes: a strong one and a pale one
+const DUO={Blue:['#f05d62','#f8b3c6'],Teal:['#ff8552','#ffd9a8'],Green:['#f2b134','#d9ecb8'],Purple:['#ff7a90','#ffc9b8'],Plum:['#ff9a4d','#ffc8dc'],Red:['#ffb347','#ffd0cc'],Rust:['#f7c04a','#ffd9c2'],Slate:['#4fa3e0','#d5e0ec']};
+const duo=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)),cool=b>=r&&b>=g;return cool?DUO.Blue:g>r?DUO.Green:DUO.Red};
+const lum=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const darker=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*.95).toString(16).padStart(2,'0')).join('');
+const safe=h=>{while(1.05/(lum(h)+.05)<5)h=darker(h);return h}; // keeps white text readable
+$('menu').innerHTML=TH.map(t=>`<button type="button" role="menuitemradio" aria-checked="false" data-n="${t[0]}"><span class="sw" style="--s:${t[1]}"></span>${t[0]}<svg class="tick" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></button>`).join('')+'<label><span class="sw any"></span>Custom colour<input type="color" value="#2a52a5" aria-label="Custom colour"></label>';
+function setTheme(n,c,keep){
+  const st=document.documentElement.style,[a2,p2]=DUO[n]||duo(c);st.setProperty('--c',safe(c));st.setProperty('--a',a2);st.setProperty('--p',p2);$('curSw').style.setProperty('--s',c);$('curName').textContent=n;
+  document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-checked',b.dataset.n===n));
+  if(keep)try{localStorage.setItem('geo-theme',n==='Custom'?c:n)}catch{}
+}
+let saved='';try{saved=localStorage.getItem('geo-theme')||''}catch{}
+/^#[0-9a-f]{6}$/i.test(saved)?setTheme('Custom',saved):setTheme(...(TH.find(t=>t[0]===saved)||TH[0]));
+const btn=$('themeBtn'),menu=$('menu'),items=[...menu.querySelectorAll('button,input')];
+const open=v=>{menu.classList.toggle('open',v);btn.setAttribute('aria-expanded',v);if(v)setTimeout(()=>(menu.querySelector('[aria-checked=true]')||items[0]).focus({preventScroll:true}),30)};
+btn.onclick=()=>open(!menu.classList.contains('open'));
+menu.onclick=e=>{const b=e.target.closest('button');if(!b)return;setTheme(...TH.find(t=>t[0]===b.dataset.n),true);open(false);btn.focus()};
+menu.querySelector('input').oninput=e=>setTheme('Custom',e.target.value,true);
+menu.onkeydown=e=>{const i=items.indexOf(document.activeElement),n=items.length,j={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key];if(j!==undefined){e.preventDefault();items[j].focus()}else if(e.key==='Tab')open(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){open(false);btn.focus()}});
+addEventListener('pointerdown',e=>{if(!e.target.closest('.theme'))open(false)});
+
+/* ---------- geometric artwork: still shapes on a 100-unit grid, coloured by the theme ---------- */
+const A='var(--a)',P='var(--p)',D='var(--d)',C='var(--c)';
+const poly=(p,f)=>`<path d="M${p}Z" style="fill:${f}"/>`;
+const pie=(x,y,r,q,f)=>{const [a,b]=[[1,0],[0,1],[-1,0],[0,-1]].slice(q).concat([[1,0]]);return poly(`${x} ${y}L${x+a[0]*r} ${y+a[1]*r}A${r} ${r} 0 0 1 ${x+b[0]*r} ${y+b[1]*r}`,f)};
+const disc=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${f}"/>`;
+const dots=(x,y,n,m,f)=>Array.from({length:n*m},(_,i)=>disc(x+i%n*24,y+(i/n|0)*24,7,f)).join('');
+$('art').innerHTML=[
+  poly('0 0H200V200H0',D),poly('400 0H600L400 200',D),poly('600 200H800V400H600',D),poly('200 300H400V460H200',D),
+  pie(0,0,170,0,A),pie(0,0,85,0,P),                         // quarter rings, top left
+  dots(238,38,5,4,P),                                       // dot field
+  disc(470,96,62,P),poly('470 34A62 62 0 0 1 470 158',A),   // split circle
+  poly('600 0H800V200',A),poly('700 0H800V100',P),          // stacked triangles, top right
+  poly('0 200H100V400H0',P),pie(100,300,100,3,A),pie(100,300,100,0,A),disc(100,300,46,C), // half ring, left
+  poly('200 200H400L200 400',A),poly('300 200H400V300',P),
+  poly('520 190L590 260H450',P),
+  pie(800,400,190,2,A),pie(800,400,120,2,P),pie(800,400,56,2,D), // rings, right
+  dots(618,222,3,2,A),
+  poly('0 460L60 400L120 460',A),poly('0 520L60 460L120 520',P)
+].join('');
+const thumb=i=>{const f=[A,C,P,D][i%4],g=[P,A,C,P][i%4];return`<svg viewBox="0 0 36 26"><rect width="36" height="26" style="fill:${f}"/>${[disc(18,13,8,g),poly('6 22L18 5L30 22',g),pie(0,26,22,3,g)][i%3]}</svg>`};
+$('orders').innerHTML=[['Desk lamp, brass','On its way','12 May'],['Notebook set of three','Delivered','11 May'],['Ceramic plant pot','Delivered','11 May'],['Wool throw, grey','On its way','10 May'],['Wall clock, oak','Packed','9 May'],['Travel mug','Delivered','8 May'],['Canvas tote bag','Packed','8 May'],['Linen cushion','Delivered','6 May']]
+  .map((r,i)=>`<div class="o">${thumb(i)}<span>${r[0]}</span><em style="background:${{Delivered:'#cdeedb','On its way':'#ffe0c2',Packed:'#dfe6f7'}[r[1]]}">${r[1]}</em><small>${r[2]}</small></div>`).join('');
+/* slides change only when a dot is pressed */
+const pages=[...document.querySelectorAll('.pg')],texts=[...$('txt').children];
+$('nums').innerHTML=texts.map((t,i)=>`<button type="button" aria-label="Slide ${i+1}: ${t.firstChild.textContent}" aria-current="${!i}"></button>`).join('');
+[...$('nums').children].forEach((b,i,all)=>b.onclick=()=>{[pages,texts].forEach(l=>l.forEach((e,j)=>e.classList.toggle('on',i===j)));all.forEach((e,j)=>e.setAttribute('aria-current',i===j))});
+
+/* ---------- form: sign in, create account, reset ---------- */
+const MODES={
+  in:['Log in','Log in','New here?','Create account'],
+  up:['Create account','Sign up','Already have an account?','Log in here'],
+  reset:['Reset password','Send reset link','Remembered it?','Log in here']};
+const u=$('user'),p=$('password'),go=$('go'),form=$('form');
+let mode='up',busy=false;
+const err=(i,m,s)=>{$(m).textContent=s;i.setAttribute('aria-invalid',!!s)};
+const clear=()=>{err(u,'uMsg','');err(p,'pMsg','');};
+const replay=e=>{e.classList.remove('sw2');void e.offsetWidth;e.classList.add('sw2')};
+function to(m){
+  const c=MODES[m];mode=m;clear();
+  $('fT').textContent=c[0];go.textContent=c[1];$('ask').textContent=c[2];$('swap').textContent=c[3];
+  $('rowPass').hidden=m==='reset';$('rowKeep').hidden=m!=='in';$('demo').hidden=m==='reset';$('note').hidden=true;
+  p.autocomplete=m==='up'?'new-password':'current-password';
+  form.hidden=false;$('done').hidden=true;replay(form);
+  u.focus({preventScroll:true});
+}
+$('swap').onclick=()=>to(mode==='in'?'up':'in');$('forgot').onclick=()=>to('reset');$('again').onclick=()=>to('in');
+u.addEventListener('input',()=>err(u,'uMsg',''));p.addEventListener('input',()=>err(p,'pMsg',''));
+$('eye').onclick=()=>{const s=p.type==='password';p.type=s?'text':'password';$('eye').setAttribute('aria-pressed',s);$('eye').setAttribute('aria-label',s?'Hide password':'Show password')};
+form.onsubmit=async e=>{
+  e.preventDefault();if(busy)return;clear();
+  const mail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(u.value.trim());
+  if(!mail)err(u,'uMsg','Enter your full email, like you@example.com.');
+  if(mode!=='reset'&&!p.value)err(p,'pMsg',mode==='up'?'Choose a password.':'Enter your password.');
+  const bad=form.querySelector('[aria-invalid=true]');if(bad)return bad.focus();
+  if(mode==='reset'){$('note').textContent='Demo only, nothing was sent. In the live app, a reset link would now be on its way.';$('note').hidden=false;return}
+  busy=true;form.inert=true;go.classList.add('busy');go.textContent=mode==='up'?'Creating account':'Logging in';
+  await new Promise(r=>setTimeout(r,1500));
+  busy=false;form.inert=false;go.classList.remove('busy');go.textContent=MODES[mode][1];
+  if(mode==='in'&&p.value.toLowerCase()==='wrong'){err(p,'pMsg','That password doesn\'t match this account. Try again or reset it.');p.focus();p.select();return}
+  p.value='';form.hidden=true;$('done').hidden=false;$('dT').textContent=mode==='up'?'Account created':'You\'re logged in';$('dT').focus({preventScroll:true});
+};
+}
+</script>
+</body>
+</html>

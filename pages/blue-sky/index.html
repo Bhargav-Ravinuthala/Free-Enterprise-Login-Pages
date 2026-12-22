@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blue sky log in</title>
+<meta name="description" content="Full-screen login page for a sample marketing AI brand called Velora. A left-aligned form with email, password, Google and Microsoft sits on white beside a rounded photo panel: a person in a light blue shirt with wind in their hair, face up to a deep blue sky, with a funnel conversion chart card, a short quote bubble and a caption. A theme dropdown at the top right recolours the sky, chart, links and button from presets or a custom colour. Also has sign up and password reset views.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+@property --c{syntax:"<color>";inherits:true;initial-value:#0a66d6}
+:root{color-scheme:light;--ink:#10131f;--mute:#5b6073;--line:#dde0ea;--bad:#c4213a;--ease:cubic-bezier(.2,.7,.2,1);transition:--c .6s}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;letter-spacing:-.025em;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){:root,*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{position:relative;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:47fr 53fr;padding:16px 16px 16px 0}
+.side{display:grid;grid-template-rows:auto 1fr;padding:22px clamp(28px,5.200vw,104px) 8px}
+.logo{width:100%;max-width:500px;margin:0 auto;display:flex;align-items:center;gap:11px;font-size:23px;font-weight:600;letter-spacing:-.03em}.logo i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--deep);color:#fff}
+main{--deep:color-mix(in srgb,var(--c) 13%,#0a0a0b)}
+.mid{align-self:center;width:100%;max-width:500px;margin:0 auto;padding:22px 0}
+h1{font-size:46px;line-height:1.150;margin:0 0 8px -2px}.sub{margin:0 0 34px;font-size:18px;color:var(--mute)}.note{overflow-wrap:anywhere;margin:-14px 0 20px;color:var(--mute)}
+.f{margin-bottom:15px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.box{position:relative}.box>svg{position:absolute;left:18px;top:50%;margin-top:-12px;color:#656b7a;pointer-events:none}
+.box input{width:100%;height:54px;padding:0 56px;border:1.5px solid #d9dbe1;border-radius:14px;background:#fff;outline:0;transition:border-color .2s,box-shadow .2s}
+.box input::placeholder{color:#6b7083;opacity:1}.box input:hover{border-color:#adb2c4}
+.box input:focus{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 14%,transparent)}
+.box input[aria-invalid=true]{border-color:var(--bad)}
+#eye{position:absolute;right:8px;top:5px;width:44px;height:44px;border:0;border-radius:10px;background:none;color:#656b7a;display:grid;place-items:center}
+#eye:hover{color:var(--c)}#eye[aria-pressed=false] .cut{display:none}
+.msg{font-size:14px;color:var(--bad);margin-top:6px}.msg:empty{display:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-4px 0 14px}
+.keep{display:flex;align-items:center;gap:10px;min-height:44px;color:#454a58;cursor:pointer}.keep input{width:19px;height:19px;margin:0;accent-color:var(--c)}
+.link{border:0;background:none;padding:0;min-height:44px;color:var(--c);font-weight:500;text-underline-offset:4px}.link:hover{text-decoration:underline}
+.go{width:100%;height:54px;border:0;border-radius:14px;background:var(--deep);color:#fff;font-size:18px;font-weight:500;transition:background .2s}.go:hover{background:color-mix(in srgb,var(--c) 45%,#0a0a0b)}.go:active,.go.busy{background:color-mix(in srgb,var(--c) 60%,#0a0a0b)}.go.busy{pointer-events:none}
+.or{display:flex;align-items:center;gap:22px;margin:22px 0 18px;color:var(--mute);font-size:15px}.or::before,.or::after{content:"";flex:1;height:1px;background:#dfe1e6}
+.alt{display:grid;gap:14px}.alt button{height:50px;border:1.500px solid #dfe0e5;border-radius:14px;background:#f5f5f7;font-weight:500;transition:background .2s,border-color .2s}.alt button:hover{background:#ebecf0;border-color:#b9bdc9}
+.foot{margin:14px 0 0;text-align:center;color:var(--mute)}.foot .link{margin-left:6px;font-size:18px}
+.demo{margin:0;font-size:13px;color:var(--mute);text-align:center;text-wrap:balance}
+@media(max-height:890px) and (min-width:901px){.mid{padding:6px 0}h1{font-size:40px}.sub{margin-bottom:22px}.f{margin-bottom:12px}.box input,.go{height:50px}#eye{top:3px}.or{margin:14px 0 12px}.alt{gap:10px}.alt button{height:46px}.row{margin-bottom:8px}.foot{margin-top:6px}}
+@media(max-height:760px) and (min-width:901px){.side{padding-top:10px;padding-bottom:0}h1{font-size:34px}.sub{margin-bottom:16px;font-size:16px}.alt{grid-template-columns:1fr 1fr}.demo{margin-top:-4px}}
+.show{position:relative;overflow:hidden;border-radius:30px;container-type:size;background:#2f7fc4;color:#fff}
+.sky,.bar{filter:hue-rotate(var(--turn,0deg)) saturate(var(--sat,1));transition:filter .6s}
+.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.who{position:absolute;bottom:0;left:23cqw;height:min(55.500cqh,72cqw);width:auto;display:block}
+.show::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgb(6 14 30/.58))}
+.card{position:absolute;right:5.500cqw;top:max(76px,10cqh);width:clamp(272px,42cqw,350px);padding:15px 14px 14px;border-radius:19px;background:#fff;color:var(--ink);box-shadow:0 26px 50px -26px rgb(0 20 50/.6)}
+.card header{display:flex;align-items:center;gap:12px;margin:0 2px 13px;white-space:nowrap}.card h2{flex:1;font-size:15px;font-weight:500;letter-spacing:-.02em}
+.card header span{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mute)}
+.plot{display:grid;grid-template-columns:1fr 1fr;border:1px solid #ebecf0;border-radius:11px;overflow:hidden}
+.plot>div+div{border-left:1px dashed #cfd2da}.plot h3{margin:0;padding:8px 11px;background:#f4f4f6;font-size:14px;font-weight:500;letter-spacing:-.02em}
+.area{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;height:clamp(96px,17cqh,190px);padding:12px 14px 0}
+.area div{position:relative;flex-shrink:0;transition:height .45s var(--ease)}.stack div{flex:1 1 0;min-height:30px;transition:flex-grow .45s var(--ease)}.area b{position:absolute;left:10px;top:8px;font-size:14px;line-height:1.200;font-weight:600}
+.bar{position:absolute;inset:0;border-radius:3px}#b1 .bar,#b2 .bar{border-radius:6px 6px 0 0}
+.say{position:absolute;z-index:1;left:4cqw;top:70cqh;display:flex;align-items:center;gap:16px;width:min(280px,64cqw);min-height:80px;margin:0;padding:12px 28px;border-radius:40px;background:#fff;color:var(--ink);font-size:18px;line-height:1.330;box-shadow:0 20px 40px -22px rgb(0 20 50/.6)}.say svg{flex:none;color:color-mix(in srgb,var(--c) 72%,#fff)}
+.cap{position:absolute;z-index:1;left:4cqw;right:3cqw;bottom:4cqh;display:flex;align-items:center;gap:18px;font-size:18px;font-weight:500}.cap p{flex:1;margin:0;text-wrap:balance}
+.cap i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--deep)}
+.dots{display:flex}.dots button{width:44px;height:44px;padding:0 5px;border:0;background:none}.dots button::after{content:"";display:block;height:4px;border-radius:2px;background:rgb(255 255 255/.5);transition:background .2s}.dots button:hover::after,.dots [aria-pressed=true]::after{background:#fff}.dots :focus-visible{outline-color:#fff;outline-offset:-2px;border-radius:8px}
+.theme{position:absolute;z-index:9;top:36px;right:38px}
+#themeBtn{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px 0 12px;border:0;border-radius:12px;background:#fff;font-weight:500;font-size:15px;box-shadow:0 8px 22px -8px rgb(40 50 130/.36)}
+.sw{flex:none;width:18px;height:18px;border-radius:50%;background:var(--s)}
+.sw.any{background:conic-gradient(#e5484d,#f5a524,#30a46c,#0091ff,#8e4ec6,#e5484d)}
+#themeBtn svg{transition:transform .25s var(--ease)}#themeBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#menu{position:absolute;right:0;top:52px;width:220px;padding:6px;border-radius:15px;background:#fff;box-shadow:0 24px 60px rgb(40 50 130/.3);visibility:hidden;opacity:0;transform:translateY(-6px);transition:transform .2s var(--ease),opacity .15s,visibility 0s .2s}
+#menu.open{visibility:visible;opacity:1;transform:none;transition:transform .25s var(--ease),opacity .15s}
+#menu button,#menu label{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:15px;text-align:left;cursor:pointer}
+#menu :is(button,label):hover{background:#f2f3f9}#menu label:focus-within{outline:2px solid var(--c)}
+#menu .tick{margin-left:auto;visibility:hidden}#menu [aria-checked=true] .tick{visibility:inherit}
+#menu input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:0 12px 12px}.side{padding:20px 12px 28px}.mid{padding-top:34px}h1{font-size:38px}.show{height:680px}.card{top:28px;right:20px}.logo{margin:0}.card h2{white-space:nowrap}.card header{gap:9px}.card header span:last-child{display:flex}.card{left:20px;width:auto!important}.who{left:12cqw;height:auto;width:82cqw}.theme{top:20px;right:20px}#themeBtn{box-shadow:0 0 0 1.500px var(--line)}}
+</style>
+<main>
+  <section class="side" aria-label="Log in">
+    <div class="logo"><i aria-hidden="true"><svg width="21" height="21" viewBox="0 0 26 26" fill="currentColor"><path d="M1 3h7.500l4.500 11.500L9.500 23Z"/><path d="M17.500 3H25L15.500 23h-4.200Z" opacity=".72"/></svg></i>Velora</div>
+    <div class="mid">
+    <form id="form" novalidate>
+      <h1 id="fT">Welcome back</h1><p class="sub" id="hP">Log in to your Velora account</p>
+      <p class="note" id="note" role="status" hidden></p>
+      <div class="f"><label class="sr" for="user">Email</label><div class="box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.500" y="4.500" width="19" height="15" rx="2"/><path d="m3.500 7 8.500 6 8.500-6"/></svg><input id="user" type="email" autocomplete="username" placeholder="Enter your email" aria-describedby="uMsg"></div><div class="msg" id="uMsg" role="alert"></div></div>
+      <div class="f" id="rowPass"><label class="sr" for="password">Password</label><div class="box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.500" y="10" width="17" height="11.500" rx="2.500"/><path d="M7.500 10V6.500a4.500 4.500 0 0 1 9 0V10M12 15v1.800"/></svg><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="pMsg"><button id="eye" type="button" aria-label="Show password" aria-pressed="false"><svg width="25" height="25" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" aria-hidden="true"><path d="M2 11s3.200-6 9-6 9 6 9 6-3.200 6-9 6-9-6-9-6Z"/><circle cx="11" cy="11" r="2.700"/><path class="cut" d="M3.500 3.500l15 15"/></svg></button></div><div class="msg" id="pMsg" role="alert"></div></div>
+      <div class="row" id="rowKeep"><label class="keep"><input id="keep" type="checkbox">Remember me</label><button class="link" type="button" id="forgot">Forgot password?</button></div>
+      <button class="go" id="go">Log in</button>
+      <div id="rowAlt"><div class="or">OR</div><div class="alt"><button type="button">Continue with Google</button><button type="button">Continue with Microsoft</button></div></div>
+      <p class="foot"><span id="ask">Don't have an account?</span> <button class="link" type="button" id="swap">Sign up</button></p>
+      <p class="demo" id="demo">Demo: any details work. Use <b>wrong</b> as the password to see an error.</p>
+    </form>
+    <div id="done" hidden><h1 id="dT" tabindex="-1" style="outline:0">You're logged in</h1><p class="sub">Your workspace would open here.</p><button class="go" id="again" type="button">Back to log in</button></div>
+    </div>
+  </section>
+  <section class="show" aria-label="What Velora does"><img class="sky" src="sky.jpg" alt=""><img class="who" src="person.webp" alt="A person in a light blue shirt with wind in their hair, eyes closed and face turned up to a clear sky">
+    <div class="card"><header><h2 id="cT"></h2><span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.500"/><path d="m5.800 5.800 2.200 2.400h3"/></svg><span id="cA"></span></span><span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.500"/><path d="M8 4.300V8h3"/></svg><span id="cB"></span></span></header>
+      <div class="plot"><div><h3 id="cL"></h3><div class="area"><div id="b1"><i class="bar" style="background:#fd9ffb"></i><b id="n1"></b></div></div></div><div><h3 id="cR"></h3><div class="area stack"><div id="b2"><i class="bar" style="background:#c4f4e4"></i><b id="n2"></b></div><div id="b3"><i class="bar" style="background:#6ee7c3"></i><b id="n3"></b></div></div></div></div></div>
+    <p class="say"><svg width="38" height="34" viewBox="0 0 38 34" fill="currentColor" aria-hidden="true"><path d="M19 33 3.700 17.800A9.600 9.600 0 0 1 17.300 4.200L19 5.900l1.700-1.700a9.600 9.600 0 0 1 13.600 13.600Z"/></svg><span id="quote" style="text-wrap:balance"></span></p>
+    <div class="cap"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><path stroke-width="3.600" d="m3.500 18.500 9-9"/><path d="M13 3.200v2.200M18.800 9h-2.200M17.600 4.400l-1.500 1.500M8.500 4.200l1.200 1.200M17.800 13.500l-1.200-1.200"/></svg></i><p id="cap"></p><div class="dots"><button type="button" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button></div></div>
+  </section>
+  <div class="theme">
+    <button id="themeBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><span class="sw" id="curSw"></span><span id="curName">Blue</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg></button>
+    <div id="menu" role="menu" aria-label="Theme colour"></div>
+  </div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- themes: one base colour, every other shade is mixed from it in the CSS ---------- */
+const TH=[['Blue','#0a66d6'],['Violet','#6a42e0'],['Pink','#bf2f86'],['Coral','#c93f36'],['Amber','#ad5a0a'],['Green','#197a45'],['Teal','#0a7a7f'],['Slate','#475166']];
+const lum=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const darker=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*.95).toString(16).padStart(2,'0')).join('');
+const safe=h=>{while(1.05/(lum(h)+.05)<5)h=darker(h);return h}; // keeps white text readable
+$('menu').innerHTML=TH.map(t=>`<button type="button" role="menuitemradio" aria-checked="false" data-n="${t[0]}"><span class="sw" style="--s:${t[1]}"></span>${t[0]}<svg class="tick" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></button>`).join('')+'<label><span class="sw any"></span>Custom colour<input type="color" value="#0a66d6" aria-label="Custom colour"></label>';
+const hue=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)),M=Math.max(r,g,b),d=M-Math.min(r,g,b)||1;return Math.round(((M===r?(g-b)/d:M===g?2+(b-r)/d:4+(r-g)/d)*60+360)%360)};
+function setTheme(n,c,keep){
+  const st=document.documentElement.style;st.setProperty('--c',safe(c));st.setProperty('--turn',n==='Slate'?'0deg':(hue(c)-hue(TH[0][1])+540)%360-180+'deg');st.setProperty('--sat',n==='Slate'?.2:n==='Blue'?1:.78);$('curSw').style.setProperty('--s',c);$('curName').textContent=n;
+  document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-checked',b.dataset.n===n));
+  if(keep)try{localStorage.setItem('rings-theme',n==='Custom'?c:n)}catch{}
+}
+let saved='';try{saved=localStorage.getItem('rings-theme')||''}catch{}
+/^#[0-9a-f]{6}$/i.test(saved)?setTheme('Custom',saved):setTheme(...(TH.find(t=>t[0]===saved)||TH[0]));
+const btn=$('themeBtn'),menu=$('menu'),items=[...menu.querySelectorAll('button,input')];
+const open=v=>{menu.classList.toggle('open',v);btn.setAttribute('aria-expanded',v);if(v)setTimeout(()=>(menu.querySelector('[aria-checked=true]')||items[0]).focus({preventScroll:true}),30)};
+btn.onclick=()=>open(!menu.classList.contains('open'));
+menu.onclick=e=>{const b=e.target.closest('button');if(!b)return;setTheme(...TH.find(t=>t[0]===b.dataset.n),true);open(false);btn.focus()};
+menu.querySelector('input').oninput=e=>setTheme('Custom',e.target.value,true);
+menu.onkeydown=e=>{const i=items.indexOf(document.activeElement),n=items.length,j={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key];if(j!==undefined){e.preventDefault();items[j].focus()}else if(e.key==='Tab')open(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){open(false);btn.focus()}});
+addEventListener('pointerdown',e=>{if(!e.target.closest('.theme'))open(false)});
+
+/* ---------- picture panel: two slides, changed only when someone picks one ---------- */
+const SLIDES=[
+  {t:'Funnel Conversion',a:'0.01%',b:'22m 56s',l:'Conversion',r:'Added to cart',big:82.45,top:23.4,q:'Love it! Going to try it out',c:'Unlock New Customers with AI'},
+  {t:'Repeat Orders',a:'1.8%',b:'14m 08s',l:'Came back',r:'Bought again',big:64.2,top:38.5,q:'Back for my third order',c:'Keep the Customers You Win'}];
+const dots=[...document.querySelectorAll('.dots button')];
+function slide(i){
+  const s=SLIDES[i];
+  for(const [k,v] of Object.entries({cT:s.t,cA:s.a,cB:s.b,cL:s.l,cR:s.r,n1:s.big+'%',n2:s.top+'%',n3:+(100-s.top).toFixed(1)+'%',quote:s.q,cap:s.c}))$(k).textContent=v;
+  $('b1').style.height=s.big+13+'%';$('b2').style.flexGrow=s.top+14;$('b3').style.flexGrow=100-s.top;
+  dots.forEach((d,j)=>d.setAttribute('aria-pressed',j===i));
+}
+dots.forEach((d,i)=>d.onclick=()=>slide(i));slide(0);
+/* ---------- form: sign in, create account, reset ---------- */
+const MODES={
+  in:['Welcome back','Log in','Don\'t have an account?','Sign up','Log in to your Velora account'],
+  up:['Create your account','Sign up','Already have an account?','Log in','Start finding new customers today'],
+  reset:['Reset your password','Send reset link','Remembered it?','Log in','Enter your email to get a reset link']};
+const u=$('user'),p=$('password'),go=$('go'),form=$('form');
+let mode='in',busy=false,quick=false; // quick: Google, no fields needed
+const err=(i,m,s)=>{$(m).textContent=s;i.setAttribute('aria-invalid',!!s)};
+const clear=()=>{err(u,'uMsg','');err(p,'pMsg','');};
+const replay=e=>{e.classList.remove('sw2');void e.offsetWidth;e.classList.add('sw2')};
+function to(m){
+  const c=MODES[m];mode=m;clear();
+  $('fT').textContent=c[0];go.textContent=c[1];$('ask').textContent=c[2];$('swap').textContent=c[3];$('hP').textContent=c[4];
+  $('rowPass').hidden=$('rowAlt').hidden=m==='reset';$('rowKeep').hidden=$('demo').hidden=m!=='in';$('note').hidden=true;
+  p.autocomplete=m==='up'?'new-password':'current-password';
+  form.hidden=false;$('done').hidden=true;replay(form);
+  u.focus({preventScroll:true});
+}
+$('swap').onclick=()=>to(mode==='in'?'up':'in');$('forgot').onclick=()=>to('reset');$('again').onclick=()=>to('in');
+u.addEventListener('input',()=>err(u,'uMsg',''));p.addEventListener('input',()=>err(p,'pMsg',''));
+$('eye').onclick=()=>{const s=p.type==='password';p.type=s?'text':'password';$('eye').setAttribute('aria-pressed',s);$('eye').setAttribute('aria-label',s?'Hide password':'Show password')};
+form.onsubmit=async e=>{
+  e.preventDefault();if(busy)return;clear();
+  const mail=quick||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(u.value.trim());
+  if(!mail)err(u,'uMsg','Enter your full email, like you@company.com.');
+  if(mode!=='reset'&&!quick&&!p.value)err(p,'pMsg',mode==='up'?'Choose a password.':'Enter your password.');
+  const bad=form.querySelector('[aria-invalid=true]');if(bad)return bad.focus();
+  if(mode==='reset'){$('note').textContent='Demo only, nothing was sent. In the live app, a reset link would now be on its way.';$('note').hidden=false;return}
+  busy=true;form.inert=true;go.classList.add('busy');go.textContent=mode==='up'?'Creating account':'Logging in';
+  await new Promise(r=>setTimeout(r,1500));
+  busy=false;form.inert=false;go.classList.remove('busy');go.textContent=MODES[mode][1];
+  const fast=quick;quick=false;
+  if(mode==='in'&&!fast&&p.value.toLowerCase()==='wrong'){err(p,'pMsg','That password doesn\'t match this account. Try again or reset it.');p.focus();p.select();return}
+  p.value='';form.hidden=true;$('done').hidden=false;$('dT').textContent=mode==='up'?'Account created':'You\'re logged in';$('dT').focus({preventScroll:true});
+};
+document.querySelectorAll('.alt button').forEach(b=>b.onclick=()=>{if(busy)return;quick=true;form.requestSubmit()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Good day login</title>
+<meta name="description" content="Full-screen login page for a sample brand called Velora. A deep navy left side with rings, dots and hatch marks greets you with Hello, have a good day. The white right side has an email and password form. A theme dropdown at the top right recolours the page. Also has create account and password reset views.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+@property --c{syntax:"<color>";inherits:true;initial-value:#05014f}
+:root{transition:--c .5s}*{box-sizing:border-box;min-width:0}
+body{margin:0;font:400 16px/1.5 Poppins,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{text-wrap:balance}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}[hidden]{display:none!important}
+main{position:relative;isolation:isolate;min-height:100vh;min-height:100dvh}
+.wash{position:absolute;inset:0;background:var(--c);mix-blend-mode:color;opacity:var(--wash,0);transition:opacity .5s;pointer-events:none}
+.v{width:30px;height:30px;flex:none}.logo{display:flex;align-items:center;gap:11px}
+.box{position:relative}.box input{width:100%;padding-right:54px;outline:0;transition:border-color .2s,box-shadow .2s,background .2s}.box input::placeholder{opacity:1}
+#eye{position:absolute;right:5px;top:50%;margin-top:-22px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}#eye[aria-pressed=false] .cut{display:none}
+.msg{font-size:14px;margin-top:6px}.msg:empty{display:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.keep{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.keep input{width:19px;height:19px;margin:0;accent-color:var(--c)}
+.link{border:0;background:none;padding:0;min-height:44px;text-underline-offset:4px}.link:hover{text-decoration:underline}
+.go{border:0;transition:background .2s,color .2s}.go.busy{pointer-events:none;opacity:.8}.note{overflow-wrap:anywhere}.demo{font-size:13px;text-wrap:balance}
+.theme{position:absolute;z-index:9;top:28px;right:32px}
+#themeBtn{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px 0 12px;border:0;border-radius:12px;background:var(--tb,#fff);color:var(--ti,#15131c);font-weight:500;font-size:15px;box-shadow:var(--ts,0 8px 22px -8px rgb(20 10 40/.4))}
+.sw{flex:none;width:18px;height:18px;border-radius:50%;background:var(--s)}.sw.any{background:conic-gradient(#e5484d,#f5a524,#30a46c,#0091ff,#8e4ec6,#e5484d)}
+#themeBtn svg{transition:transform .25s}#themeBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#menu{position:absolute;right:0;top:52px;width:220px;padding:6px;border-radius:15px;background:var(--tb,#fff);color:var(--ti,#15131c);box-shadow:var(--ts,0 0 0 0 #0000),0 24px 60px rgb(20 10 40/.35);visibility:hidden;opacity:0;transform:translateY(-6px);transition:transform .2s,opacity .15s,visibility 0s .2s}
+#menu.open{visibility:visible;opacity:1;transform:none;transition:transform .25s,opacity .15s}
+#menu button,#menu label{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:15px;font-weight:500;text-align:left;cursor:pointer}
+#menu :is(button,label):hover{background:color-mix(in srgb,currentColor 9%,transparent)}#menu label:focus-within{outline:2px solid var(--c)}
+#menu .tick{margin-left:auto;visibility:hidden}#menu [aria-checked=true] .tick{visibility:inherit}#menu input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){:root,*,*::before,*::after{animation:none!important;transition:none!important}}
+
+body{background:#fff}:root{--mute:#5d5f70;--bad:#b3183f}
+main{display:grid;grid-template-columns:46fr 54fr;color:#12122b}
+.left{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;padding:0 clamp(32px,7.800vw,150px);background:var(--c);color:#fff}
+.sh{position:absolute;z-index:-1;width:min(27vw,48vh);height:auto}.tl{left:0;top:0}.tr{right:0;top:0}.bl{left:0;bottom:0}.br{right:0;bottom:0;width:min(22vw,40vh)}
+.logo{position:absolute;left:clamp(24px,2.800vw,52px);top:30px;font-size:25px;font-weight:600;letter-spacing:-.02em}
+.hi{position:relative}h2{font-weight:400;font-size:clamp(40px,4.200vw,82px);line-height:1.2;letter-spacing:-.02em}h2 span{display:block;white-space:nowrap}h2 b{font-weight:700}
+.r1,.r2,.d{position:absolute;z-index:-1}.r1{width:1.300em;height:1.300em;font-size:clamp(40px,4.200vw,82px);left:3.150em;top:-.350em}.r2{font-size:clamp(40px,4.200vw,82px);width:1em;height:1em;left:-.300em;bottom:-1.500em}.d{width:9px;height:9px;border-radius:50%;background:#fff}.d1{left:-12%;top:-34%}.d2{left:88%;top:38%}
+.right{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;justify-items:center;padding:90px clamp(24px,5vw,80px) 40px}
+.right>i{position:absolute;z-index:-1;border-radius:50%}.k1{right:-90px;bottom:-90px;width:clamp(200px,19vw,330px);aspect-ratio:1;border:1.500px solid var(--c)}.k2{right:-90px;bottom:-90px;width:clamp(150px,14vw,240px);aspect-ratio:1;background:var(--c)}
+.k3{left:9%;top:13%;width:46px;height:46px;border:1.500px solid color-mix(in srgb,var(--c) 28%,#fff);background:color-mix(in srgb,var(--c) 24%,#fff);background-clip:content-box;padding:6px}
+.in{position:relative;width:100%;max-width:470px}#form{position:relative}[data-mode=in] #form::after{content:"";position:absolute;right:16%;top:46px;width:15px;height:15px;border-radius:50%;background:color-mix(in srgb,var(--c) 24%,#fff)}
+h1{font-size:clamp(36px,2.900vw,50px);line-height:1.2;font-weight:500;color:var(--c);text-align:center;letter-spacing:-.02em}.sub{margin:6px 0 34px;text-align:center;color:var(--mute)}.note{margin:-14px 0 18px;color:var(--mute)}
+.f{margin-bottom:22px}.f>label{display:block;margin-bottom:7px;color:#34364a;font-weight:500}.box input{height:58px;padding-left:18px;border:1.500px solid #a9abba;border-radius:10px;background:#fff}#user{padding-right:18px}.box input:hover{border-color:#6c6e80}.box input:focus{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 16%,transparent)}.box input[aria-invalid=true]{border-color:var(--bad)}.msg{color:var(--bad)}#eye{right:7px}
+.row{margin:-10px 0 20px}.link{color:var(--c);font-weight:600}
+.go{display:block;width:min(100%,270px);height:58px;margin:0 auto;border-radius:9px;background:var(--c);color:#fff;font-size:21px;font-weight:500}.go:hover{background:color-mix(in srgb,var(--c) 78%,#fff)}
+.foot{margin-top:30px;text-align:center;color:var(--mute)}.foot .link{margin-left:4px}.demo{max-width:290px;margin:2px auto 0;text-align:center;color:var(--mute)}
+.theme{top:22px;right:26px}#themeBtn{box-shadow:inset 0 0 0 1px #cfd0da}
+@media(max-height:760px) and (min-width:861px){.right{padding:52px 40px 14px}.sub{margin-bottom:14px}.f{margin-bottom:13px}.f>label{margin-bottom:3px}.box input,.go{height:50px}.row{margin:-6px 0 8px}.foot{margin-top:8px}.k3{top:8%}[data-mode=in] #form::after{top:30px}}
+@media(max-width:860px){main{grid-template-columns:1fr;grid-template-rows:290px auto}.left{align-items:end;padding:0 22px 34px}.logo{left:20px;top:22px}.sh{width:190px}.bl{display:none}.br{width:150px}h2,.r1,.r2{font-size:40px}.r1{left:4.300em}.r2,.d1{display:none}.right{padding:36px 22px 100px}.theme{top:16px;right:18px}.k3{display:none}[data-mode=in] #form::after{top:22px}.k1{width:180px}.k2{width:134px}.sub{margin-bottom:24px}}
+</style>
+</head>
+<body>
+<main data-mode="in">
+<section class="left" aria-label="Welcome"><svg class="sh tl" viewBox="0 0 420 420" preserveAspectRatio="xMinYMin" aria-hidden="true"><circle cx="60" cy="50" r="200" fill="#fff" fill-opacity="0.09"/><circle cx="60" cy="50" r="140" fill="#fff" fill-opacity="0.13"/></svg><svg class="sh tr" viewBox="0 0 420 300" preserveAspectRatio="xMaxYMin" aria-hidden="true"><circle cx="210" cy="-20" r="140" fill="none" stroke="#fff" stroke-width="44" stroke-opacity="0.2"/><g stroke="#fff" stroke-opacity=".5" stroke-width="1.600"><path d="M40 215l-26 26"/><path d="M51 217l-26 26"/><path d="M62 219l-26 26"/><path d="M73 221l-26 26"/><path d="M84 223l-26 26"/><path d="M95 225l-26 26"/><path d="M106 227l-26 26"/></g><circle cx="330" cy="262" r="5" fill="#fff" fill-opacity="1"/></svg><svg class="sh bl" viewBox="0 0 420 420" preserveAspectRatio="xMinYMax" aria-hidden="true"><circle cx="40" cy="330" r="126" fill="none" stroke="#fff" stroke-width="42" stroke-opacity="0.2"/><circle cx="300" cy="190" r="5" fill="#fff" fill-opacity="1"/></svg><svg class="sh br" viewBox="0 0 420 300" preserveAspectRatio="xMaxYMax" aria-hidden="true"><circle cx="330" cy="300" r="34" fill="none" stroke="#fff" stroke-width="16" stroke-opacity="0.2"/><g stroke="#fff" stroke-opacity=".5" stroke-width="1.600"><path d="M190 120l-20 20"/><path d="M201 122l-20 20"/><path d="M212 124l-20 20"/><path d="M223 126l-20 20"/><path d="M234 128l-20 20"/></g></svg><div class="logo"><svg class="v" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="M1 3h7.500l4.500 11.500L9.500 23Z"/><path d="M17.500 3H25L15.500 23h-4.200Z" opacity=".72"/></svg>Velora</div><div class="hi"><svg class="r1" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="28" fill="none" stroke="#fff" stroke-width="18" stroke-opacity="0.2"/></svg><svg class="r2" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="26" fill="none" stroke="#fff" stroke-width="20" stroke-opacity="0.2"/></svg><i class="d d1"></i><i class="d d2"></i><h2><span>Hello!</span><b><span>Have a</span><span>GOOD DAY</span></b></h2></div></section>
+<section class="right" aria-label="Your account"><i class="k1"></i><i class="k2"></i><i class="k3"></i><div class="in"><form id="form" novalidate><h1 id="fT">Login</h1><p class="sub" id="hP">Enter your email and password</p><p class="note" id="note" role="status" hidden></p><div class="f"><label for="user">Email</label><div class="box"><input id="user" type="email" autocomplete="username" placeholder="" aria-describedby="uMsg"></div><div class="msg" id="uMsg" role="alert"></div></div><div class="f" id="rowPass"><label for="password">Password</label><div class="box"><input id="password" type="password" autocomplete="current-password" placeholder="" aria-describedby="pMsg"><button id="eye" type="button" aria-label="Show password" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" aria-hidden="true"><path d="M2 11s3.200-6 9-6 9 6 9 6-3.200 6-9 6-9-6-9-6Z"/><circle cx="11" cy="11" r="2.700"/><path class="cut" d="M3.500 3.500l15 15"/></svg></button></div><div class="msg" id="pMsg" role="alert"></div></div><div class="row" id="rowKeep"><label class="keep"><input id="keep" type="checkbox">Remember me</label><button class="link" type="button" id="forgot">Forgot password?</button></div><button class="go" id="go">Login</button><p class="foot"><span id="ask">Don't have an account?</span> <button class="link" type="button" id="swap">Create an account</button></p><p class="demo" id="demo">Demo: any details work. Use <b>wrong</b> as the password to see an error.</p></form>
+<div id="done" hidden><h1 id="dT" tabindex="-1" style="outline:0">You're logged in</h1><p class="sub">Your home page would open here.</p><button class="go" id="again" type="button">Back to login</button></div></div></section>
+<div class="theme"><button id="themeBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><span class="sw" id="curSw"></span><span id="curName"></span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg></button><div id="menu" role="menu" aria-label="Theme colour"></div></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),CFG={"themes": [["Navy", "#05014f"], ["Blue", "#123fa8"], ["Teal", "#064c56"], ["Green", "#0d4a30"], ["Violet", "#3d1a86"], ["Plum", "#6b1247"], ["Brick", "#7d211a"], ["Slate", "#2c3646"]], "hue": 243, "sat": 1, "wash": 0, "bright": false, "modes": {"in": ["Login", "Enter your email and password", "Login", "Don't have an account?", "Create an account"], "up": ["Create account", "Choose an email and password", "Create account", "Already have an account?", "Login"], "reset": ["Reset password", "Enter your email to get a link", "Send reset link", "Remembered it?", "Login"]}, "key": "day-theme"};
+/* ---------- themes: one base colour, the page and picture follow it ---------- */
+const TH=CFG.themes,rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const lum=h=>{const [r,g,b]=rgb(h).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const toward=(h,t)=>'#'+rgb(h).map(v=>Math.round(v+(t-v)*.05).toString(16).padStart(2,'0')).join('');
+const safe=h=>{if(CFG.bright)while((lum(h)+.05)/.055<6)h=toward(h,255);else while(1.05/(lum(h)+.05)<4.8)h=toward(h,0);return h}; // keeps text on the accent readable
+const hue=h=>{const [r,g,b]=rgb(h),M=Math.max(r,g,b),d=M-Math.min(r,g,b)||1;return((M===r?(g-b)/d:M===g?2+(b-r)/d:4+(r-g)/d)*60+360)%360};
+$('menu').innerHTML=TH.map(t=>`<button type="button" role="menuitemradio" aria-checked="false" data-n="${t[0]}"><span class="sw" style="--s:${t[1]}"></span>${t[0]}<svg class="tick" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></button>`).join('')+`<label><span class="sw any"></span>Custom colour<input type="color" value="${TH[0][1]}" aria-label="Custom colour"></label>`;
+function setTheme(n,c,keep){
+  const s=document.documentElement.style,first=n===TH[0][0],grey=n==='Slate';
+  s.setProperty('--c',safe(c));s.setProperty('--wash',CFG.wash&&!first&&!grey?CFG.wash:0);s.setProperty('--turn',first||grey||CFG.wash?'0deg':(hue(c)-CFG.hue+540)%360-180+'deg');s.setProperty('--sat',grey?.2:first||CFG.wash?1:CFG.sat);
+  $('curSw').style.setProperty('--s',c);$('curName').textContent=n;
+  document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-checked',b.dataset.n===n));
+  if(keep)try{localStorage.setItem(CFG.key,n==='Custom'?c:n)}catch{}
+}
+let saved='';try{saved=localStorage.getItem(CFG.key)||''}catch{}
+/^#[0-9a-f]{6}$/i.test(saved)?setTheme('Custom',saved):setTheme(...(TH.find(t=>t[0]===saved)||TH[0]));
+const btn=$('themeBtn'),menu=$('menu'),items=[...menu.querySelectorAll('button,input')];
+const open=v=>{menu.classList.toggle('open',v);btn.setAttribute('aria-expanded',v);if(v)setTimeout(()=>(menu.querySelector('[aria-checked=true]')||items[0]).focus({preventScroll:true}),30)};
+btn.onclick=()=>open(!menu.classList.contains('open'));
+menu.onclick=e=>{const b=e.target.closest('button');if(!b)return;setTheme(...TH.find(t=>t[0]===b.dataset.n),true);open(false);btn.focus()};
+menu.querySelector('input').oninput=e=>setTheme('Custom',e.target.value,true);
+menu.onkeydown=e=>{const i=items.indexOf(document.activeElement),n=items.length,j={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key];if(j!==undefined){e.preventDefault();items[j].focus()}else if(e.key==='Tab')open(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){open(false);btn.focus()}});
+addEventListener('pointerdown',e=>{if(!e.target.closest('.theme'))open(false)});
+
+/* ---------- form: log in, create account, reset ---------- */
+const MODES=CFG.modes,u=$('user'),p=$('password'),go=$('go'),form=$('form');
+let mode='in',busy=false,quick=false; // quick: Google and similar, no fields needed
+const err=(i,m,s)=>{$(m).textContent=s;i.setAttribute('aria-invalid',!!s)},clear=()=>{err(u,'uMsg','');err(p,'pMsg','')};
+function to(m){
+  const c=MODES[m];mode=m;clear();document.querySelector('main').dataset.mode=m;
+  $('fT').textContent=c[0];$('hP').textContent=c[1];go.textContent=c[2];$('ask').textContent=c[3];$('swap').textContent=c[4];
+  $('rowPass').hidden=m==='reset';if($('rowAlt'))$('rowAlt').hidden=m==='reset';$('rowKeep').hidden=$('demo').hidden=m!=='in';$('note').hidden=true;
+  p.autocomplete=m==='up'?'new-password':'current-password';form.hidden=false;$('done').hidden=true;u.focus({preventScroll:true});
+}
+$('swap').onclick=()=>to(mode==='in'?'up':'in');$('forgot').onclick=()=>to('reset');$('again').onclick=()=>to('in');
+u.addEventListener('input',()=>err(u,'uMsg',''));p.addEventListener('input',()=>err(p,'pMsg',''));
+$('eye').onclick=()=>{const s=p.type==='password';p.type=s?'text':'password';$('eye').setAttribute('aria-pressed',s);$('eye').setAttribute('aria-label',s?'Hide password':'Show password')};
+document.querySelectorAll('.alt button').forEach(b=>b.onclick=()=>{if(busy)return;quick=true;form.requestSubmit()});
+form.onsubmit=async e=>{
+  e.preventDefault();if(busy)return;clear();const fast=quick;quick=false;
+  if(!fast&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(u.value.trim()))err(u,'uMsg','Enter your full email, like you@company.com.');
+  if(!fast&&mode!=='reset'&&!p.value)err(p,'pMsg',mode==='up'?'Choose a password.':'Enter your password.');
+  const bad=form.querySelector('[aria-invalid=true]');if(bad)return bad.focus();
+  if(mode==='reset'){$('note').textContent='Demo only, nothing was sent. In the live app, a reset link would now be on its way.';$('note').hidden=false;return}
+  busy=true;form.inert=true;go.classList.add('busy');go.textContent=mode==='up'?'Creating account':'Logging in';
+  await new Promise(r=>setTimeout(r,1300));
+  busy=false;form.inert=false;go.classList.remove('busy');go.textContent=MODES[mode][2];
+  if(mode==='in'&&!fast&&p.value.toLowerCase()==='wrong'){err(p,'pMsg','That password doesn\'t match this account. Try again or reset it.');p.focus();p.select();return}
+  p.value='';form.hidden=true;$('done').hidden=false;$('dT').textContent=mode==='up'?'Account created':'You\'re logged in';$('dT').focus({preventScroll:true});
+};
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Coding Agents: Sign in</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #ffffff; }
+  body { font-family: Inter, Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #0b1b3a; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  main { position: fixed; inset: 0; display: flex; align-items: center; padding: 24px clamp(20px, 8vw, 140px); overflow-y: auto; }
+  .card { width: min(400px, 100%); padding: 36px 32px; border-radius: 18px; background: rgba(255,255,255,.86);
+          -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+          border: 1px solid #e3eaf7; box-shadow: 0 24px 60px rgba(29,78,216,.10); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+  .brand i { width: 26px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #1d4ed8, #67e3f9); }
+  h1 { margin: 26px 0 6px; font-size: 32px; line-height: 1.15; letter-spacing: -.03em; }
+  .lead { margin: 0 0 26px; font-size: 15px; line-height: 1.5; color: #475569; }
+  label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #334155; }
+  .field { margin-bottom: 16px; }
+  input[type=email], input[type=password], input[type=text] { width: 100%; height: 46px; padding: 0 14px; font: inherit; font-size: 15px;
+    color: #0b1b3a; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; outline: none; transition: border-color .15s, box-shadow .15s; }
+  input:focus-visible { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.18); }
+  .pw { position: relative; }
+  .pw input { padding-right: 64px; }
+  .pw button { position: absolute; right: 6px; top: 6px; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent;
+    font: inherit; font-size: 13px; font-weight: 600; color: #1d4ed8; cursor: pointer; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin: 2px 0 20px; font-size: 13px; color: #475569; }
+  .row label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 500; color: #475569; cursor: pointer; }
+  .row input { width: 16px; height: 16px; accent-color: #1d4ed8; }
+  a { color: #1d4ed8; font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .btn { width: 100%; height: 48px; border: 0; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .15s, transform .05s; }
+  .btn:active { transform: translateY(1px); }
+  .primary { color: #fff; background: #1d4ed8; }
+  .primary:hover { background: #1e40af; }
+  .ghost { color: #0b1b3a; background: #fff; border: 1px solid #cbd5e1; }
+  .ghost:hover { background: #f5f8ff; }
+  .btn:focus-visible, .pw button:focus-visible, a:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  .or { display: flex; align-items: center; gap: 12px; margin: 18px 0; font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: .08em; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: #e2e8f0; }
+  .msg { min-height: 20px; margin: 14px 0 0; font-size: 13px; color: #b42318; }
+  .msg.ok { color: #0f6b3c; }
+  .foot { margin: 14px 0 0; font-size: 13px; color: #475569; }
+  .card > * { opacity: 0; transform: translateY(12px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  .card > :nth-child(1) { animation-delay: .15s } .card > :nth-child(2) { animation-delay: .25s }
+  .card > :nth-child(3) { animation-delay: .35s } .card > :nth-child(4) { animation-delay: .45s }
+  .card > :nth-child(5) { animation-delay: .55s }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (max-width: 700px) { main { align-items: flex-start; justify-content: center; padding-top: 6vh; } }
+  @media (prefers-reduced-motion: reduce) { .card > * { animation: none; opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+  <div class="card">
+    <div class="brand"><i></i>AI Coding Agents</div>
+    <h1>Sign in</h1>
+    <p class="lead">Welcome back. Enter your details to continue.</p>
+    <form id="f" novalidate>
+      <div class="field">
+        <label for="email">Work email</label>
+        <input id="email" type="email" autocomplete="username" placeholder="you@company.com" required>
+      </div>
+      <div class="field">
+        <label for="pw">Password</label>
+        <div class="pw">
+          <input id="pw" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button type="button" id="show" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="remember"> Remember me</label>
+        <a href="#forgot" id="forgot">Forgot password?</a>
+      </div>
+      <button class="btn primary" type="submit">Sign in</button>
+      <div class="or">or</div>
+      <button class="btn ghost" type="button" id="sso">Continue with SSO</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="foot">New here? <a href="#request" id="request">Request access</a></p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var f = document.getElementById('f'), msg = document.getElementById('msg');
+  var email = document.getElementById('email'), pw = document.getElementById('pw'), show = document.getElementById('show');
+  function say(text, ok) { msg.textContent = text; msg.className = 'msg' + (ok ? ' ok' : ''); }
+  show.addEventListener('click', function () {
+    var on = pw.type === 'password';
+    pw.type = on ? 'text' : 'password';
+    show.textContent = on ? 'Hide' : 'Show';
+    show.setAttribute('aria-pressed', String(on));
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) { say('Enter a valid email address.'); email.focus(); return; }
+    if (!pw.value) { say('Enter your password.'); pw.focus(); return; }
+    // TODO: call your auth API here. This page is front end only.
+    say('Looks good. Sign-in is not connected yet.', true);
+  });
+  ['sso', 'forgot', 'request'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', function (e) {
+      e.preventDefault(); say('This option is not connected yet.', true);
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('fx'), ctx = cv.getContext('2d');
+  var off = document.createElement('canvas'), octx = off.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var CELL = 5;                 // dot pitch in slide units (set exactly in resize)
+  var dpr = 1, tile = 5, mask = null;
+  var CX = 1750, CY = 1500;     // centre of the big arc, in slide units
+  var R = 1265;                 // arc radius
+  var s, ox, oy, gw, gh, img, buf, img2, buf2;
+  var off2 = document.createElement('canvas'), octx2 = off2.getContext('2d');
+
+  // colours as little-endian ABGR
+  function col(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return (0xff000000 | ((n & 0xff) << 16) | (n & 0xff00) | (n >>> 16)) >>> 0;
+  }
+  var BODY = ['#172f74', '#1e3a8a', '#1d4ed8', '#2563eb', '#3b82f6', '#60a5fa'].map(col);
+  var EDGE = ['#93c5fd', '#7dd3fc', '#a5b4fc', '#60a5fa'].map(col);
+  var UNDER = col('#1e40af');
+  var DUST = ['#1e3a8a', '#1d4ed8', '#2563eb', '#3b82f6', '#60a5fa', '#38bdf8'].map(col);
+
+  function h(a, b, c) {
+    var n = Math.imul(a, 374761393) + Math.imul(b, 668265263) + Math.imul(c, 1274126177) | 0;
+    n = Math.imul(n ^ (n >>> 13), 1103515245);
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+  }
+
+  function resize() {
+    var W = window.innerWidth, H = window.innerHeight;
+    s = Math.min(W / 1280, H / 720);
+    ox = (W - 1280 * s) / 2; oy = (H - 720 * s) / 2;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    tile = Math.max(5, Math.round(6 * s * dpr));    // whole device pixels per dot
+    CELL = tile / (s * dpr);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    gw = Math.ceil(cv.width / tile); gh = Math.ceil(cv.height / tile);
+    off.width = gw; off.height = gh;
+    img = octx.createImageData(gw, gh);
+    buf = new Uint32Array(img.data.buffer);
+    off2.width = gw; off2.height = gh;
+    img2 = octx2.createImageData(gw, gh);
+    buf2 = new Uint32Array(img2.data.buffer);
+    ctx.imageSmoothingEnabled = false;
+    // round-dot mask, one circle per cell
+    var m = document.createElement('canvas'); m.width = m.height = tile;
+    var mc = m.getContext('2d');
+    mc.beginPath(); mc.arc(tile / 2, tile / 2, tile * .47, 0, Math.PI * 2); mc.fill();
+    mask = ctx.createPattern(m, 'repeat');
+  }
+
+  function easeOut(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 4); }
+
+  function draw(t) {
+    var e = easeOut(t / 2.2);
+    var cx = CX + (1 - e) * 520, cy = CY + (1 - e) * 640;
+    var x0 = -ox / s, y0 = -oy / s;
+    var spread = 60 + 40 * e;                       // how far the dust reaches
+    var i = 0, ix, iy, x, y, dx, dy, dist, ang, d, a, r, tick, v, p, rr;
+
+    for (iy = 0; iy < gh; iy++) {
+      y = y0 + (iy + .5) * CELL; dy = y - cy;
+      for (ix = 0; ix < gw; ix++, i++) {
+        x = x0 + (ix + .5) * CELL; dx = x - cx;
+        dist = Math.sqrt(dx * dx + dy * dy);
+        buf2[i] = 0;
+        if (dist > R + 520) { buf[i] = 0; continue; }
+        ang = Math.atan2(dy, dx);
+        rr = R + 9 * Math.sin(ang * 11 + t * .9) + 5 * Math.sin(ang * 27 - t * 1.4);
+        d = dist - rr;
+
+        if (d > 0) {
+          // dust: fizzing specks that drift along the arc and thin out with distance
+          r = Math.floor(d / CELL);
+          a = Math.floor((ang + t * (.012 + .05 * h(r, 7, 1))) * R / CELL);
+          tick = Math.floor(t * 2.2 + h(a, r, 3) * 10);
+          p = .6 * Math.exp(-d / spread) + .02 * Math.exp(-d / 260);
+          p *= .75 + .25 * Math.sin(ang * 34 - t * 1.6 + d * .03);
+          buf[i] = h(a, r, tick) < p ? DUST[Math.floor(h(a, r, 9) * DUST.length)] : 0;
+        } else if (d > -10) {
+          // bright rim
+          a = Math.floor((ang + t * .03) * R / CELL);
+          buf[i] = EDGE[Math.floor(h(a, Math.floor(d / CELL), Math.floor(t * 3 + h(a, 1, 2) * 6)) * EDGE.length)];
+        } else {
+          // body: flowing bands plus per-block fizz
+          r = Math.floor(d / CELL);
+          a = Math.floor((ang + t * .014) * R / CELL);
+          tick = Math.floor(t * 1.6 + h(a, r, 5) * 10);
+          v = .55 * h(a, r, tick) + .45 * (.5 + .5 * Math.sin(ang * 52 + d * .018 - t * 1.1));
+          v *= Math.max(.35, 1 + d / 900);          // deeper is darker
+          buf[i] = BODY[Math.min(BODY.length - 1, Math.floor(v * BODY.length))];
+          if (d < -CELL * 2) buf2[i] = UNDER;       // solid blue behind the dots
+        }
+      }
+    }
+    octx.putImageData(img, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(off, 0, 0, gw * tile, gh * tile);
+    ctx.globalCompositeOperation = 'destination-in';   // keep only the round dots
+    ctx.fillStyle = mask;
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    octx2.putImageData(img2, 0, 0);
+    ctx.globalCompositeOperation = 'destination-over';
+    ctx.drawImage(off2, 0, 0, gw * tile, gh * tile);
+  }
+
+  resize();
+  window.addEventListener('resize', function () { resize(); if (reduce) draw(10); });
+
+  if (reduce) { draw(10); return; }
+  var start = null, last = -1;
+  requestAnimationFrame(function loop(now) {
+    if (start === null) start = now;
+    if (now - last > 30) { last = now; draw((now - start) / 1000); }   // about 30 fps
+    requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>

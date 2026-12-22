@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watercolour log in</title>
+<meta name="description" content="Minimal full-screen login page for a sample brand called Velora. A small centred form with a waving hand, large bordered fields with floating labels and a black button sits on plain white beside a still picture of overlapping watercolour ink washes in violet, pink and orange. A theme dropdown at the top right shifts the picture's colours and accents from presets or a custom colour. Also has sign up and password reset views.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap">
+<style>
+@property --c{syntax:"<color>";inherits:true;initial-value:#cf2f63}
+:root{color-scheme:light;--ink:#141416;--mute:#64666c;--line:#dadbdf;--bad:#c4213a;--ease:cubic-bezier(.2,.7,.2,1);transition:--c .6s}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Inter,Calibri,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.200;margin:0 0 6px;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){:root,*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.page{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;padding:26px clamp(20px,3vw,44px) 26px}
+.top{position:relative;z-index:9;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;letter-spacing:-.02em}
+main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,640px);align-items:center;justify-content:center;gap:clamp(36px,6.500vw,112px);padding:20px 0}
+.hand{display:block;margin:0 0 14px -4px}.hand .skin{stroke:color-mix(in srgb,var(--c) 34%,#fff)}.hand circle.skin{fill:color-mix(in srgb,var(--c) 34%,#fff);stroke:none}
+.sub{margin:0 0 24px;color:var(--mute);font-size:16px}.note{margin:-8px 0 18px;color:var(--mute);font-size:16px}
+.f{margin-bottom:16px}
+.box{position:relative}
+.box label{position:absolute;left:18px;top:22px;color:#606268;font-weight:500;line-height:1.500;pointer-events:none;transform-origin:0 0;transition:transform .2s var(--ease)}
+.box input{display:block;width:100%;height:72px;padding:25px 56px 5px 18px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:0;transition:border-color .2s,background .2s,box-shadow .2s}
+.box input:placeholder-shown:not(:focus){background:#f5f5f6}
+.box:has(input:focus) label,.box:has(input:not(:placeholder-shown)) label,.box:has(input:autofill) label{transform:translateY(-12px) scale(.79)}
+.box input:hover{border-color:#a9abb2}
+.box input:focus{border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 17%,transparent)}
+.box input[aria-invalid=true]{border-color:var(--bad)}
+#eye{position:absolute;right:10px;top:14px;width:44px;height:44px;border:0;border-radius:8px;background:none;color:var(--mute);display:grid;place-items:center}
+#eye:hover{color:var(--ink)}#eye[aria-pressed=false] .cut{display:none}
+.msg{font-size:14px;color:var(--bad);margin-top:7px}.msg:empty{display:none}
+.link{border:0;background:none;padding:0;min-height:44px;font-weight:600;font-size:16px;text-underline-offset:4px}.link:hover{color:var(--c);text-decoration:underline}
+.row{margin:-4px 0 18px}
+.go{width:100%;height:70px;border:0;border-radius:10px;background:#000;color:#fff;font-weight:500;transition:background .2s}.go:hover{background:color-mix(in srgb,var(--c) 46%,#0c0c0e)}.go:active,.go.busy{background:color-mix(in srgb,var(--c) 32%,#0c0c0e)}.go.busy{pointer-events:none}
+.demo{text-wrap:balance;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.art{display:block;width:100%;max-height:72vh;object-fit:contain;filter:hue-rotate(var(--turn,0deg)) saturate(var(--sat,1));transition:filter .6s}
+.foot{margin:0;text-align:center;font-size:16px;color:var(--mute)}.foot .link{color:var(--ink);margin-left:4px}.foot .link:hover{color:var(--c)}
+.theme{position:relative}
+#themeBtn{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px 0 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:500;font-size:15px}#themeBtn:hover{border-color:#a9abb2}
+.sw{flex:none;width:18px;height:18px;border-radius:50%;background:var(--s)}
+.sw.any{background:conic-gradient(#e5484d,#f5a524,#30a46c,#0091ff,#8e4ec6,#e5484d)}
+#themeBtn svg{transition:transform .25s var(--ease)}#themeBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#menu{position:absolute;right:0;top:52px;width:220px;padding:6px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgb(20 20 30/.07),0 24px 60px rgb(20 20 30/.22);visibility:hidden;opacity:0;transform:translateY(-6px);transition:transform .2s var(--ease),opacity .15s,visibility 0s .2s}
+#menu.open{visibility:visible;opacity:1;transform:none;transition:transform .25s var(--ease),opacity .15s}
+#menu button,#menu label{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:none;font-size:15px;text-align:left;cursor:pointer}
+#menu :is(button,label):hover{background:#f3f3f5}#menu label:focus-within{outline:2px solid var(--c)}
+#menu .tick{margin-left:auto;visibility:hidden}#menu [aria-checked=true] .tick{visibility:inherit}
+#menu input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+@media(max-height:760px) and (min-width:901px){.page{padding-top:16px;padding-bottom:10px}main{padding:6px 0}.hand{width:40px;height:40px;margin-bottom:6px}.sub{margin-bottom:14px}.f{margin-bottom:11px}.box input{height:62px;padding-top:21px}.box label{top:17px}#eye{top:9px}.go{height:58px}.row{margin-bottom:8px}.demo{margin-top:9px}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,420px);gap:6px;padding:14px 0 26px;align-content:start}.art{order:-1;height:250px}.hand{display:none}h1{font-size:28px}.box input,.go{height:66px}.box label{top:19px}#eye{top:11px}}
+</style>
+<div class="page">
+  <header class="top"><div class="brand"><svg width="28" height="28" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="M1 3h7.500l4.500 11.500L9.500 23Z"/><path d="M17.500 3H25L15.500 23h-4.200Z" opacity=".55"/></svg>Velora</div>
+    <div class="theme">
+      <button id="themeBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><span class="sw" id="curSw"></span><span id="curName">Berry</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg></button>
+      <div id="menu" role="menu" aria-label="Theme colour"></div>
+    </div></header>
+  <main>
+    <section aria-label="Log in">
+      <svg class="hand" width="54" height="54" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-14 60 64)">
+        <g stroke="#141416" stroke-width="23"><path d="M42 56 33 27M56 50 54 16M70 52 77 20M82 62 98 38M42 76 24 58"/></g><circle cx="61" cy="77" r="29" fill="#141416"/>
+        <g class="skin" stroke-width="13.500"><path d="M42 56 33 27M56 50 54 16M70 52 77 20M82 62 98 38M42 76 24 58"/></g><circle class="skin" cx="61" cy="77" r="24.500"/></g>
+        <path d="M10 88C12 98 18 105 27 109M110 30C108 20 103 13 95 9" stroke="#141416" stroke-width="5"/></svg>
+      <form id="form" novalidate>
+        <h1 id="fT">Welcome back</h1><p class="sub" id="hP">Log in to carry on.</p>
+        <p class="note" id="note" role="status" hidden></p>
+        <div class="f"><div class="box"><input id="user" type="email" autocomplete="username" placeholder=" " aria-describedby="uMsg"><label for="user">Email</label></div><div class="msg" id="uMsg" role="alert"></div></div>
+        <div class="f" id="rowPass"><div class="box"><input id="password" type="password" autocomplete="current-password" placeholder=" " aria-describedby="pMsg"><label for="password">Password</label><button id="eye" type="button" aria-label="Show password" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" aria-hidden="true"><path d="M2 11s3.200-6 9-6 9 6 9 6-3.200 6-9 6-9-6-9-6Z"/><circle cx="11" cy="11" r="2.700"/><path class="cut" d="M3.500 3.500l15 15"/></svg></button></div><div class="msg" id="pMsg" role="alert"></div></div>
+        <div class="row" id="rowKeep"><button class="link" type="button" id="forgot">Forgot your password?</button></div>
+        <button class="go" id="go">Log in</button>
+        <p class="demo" id="demo">Demo: any details work. Use <b>wrong</b> as the password to see an error.</p>
+      </form>
+      <div id="done" hidden><h1 id="dT" tabindex="-1" style="outline:0">You're logged in</h1><p class="sub">This is where your workspace would open.</p><button class="go" id="again" type="button">Back to log in</button></div>
+    </section>
+    <img class="art" src="ink.webp" alt="Overlapping washes of violet, pink and orange watercolour with a fine dot pattern">
+  </main>
+  <p class="foot"><span id="ask">First time here?</span> <button class="link" type="button" id="swap">Create an account</button></p>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- themes: one base colour, every other shade is mixed from it in the CSS ---------- */
+const TH=[['Berry','#cf2f63'],['Violet','#6a3fe0'],['Blue','#2458d8'],['Teal','#0a7a7f'],['Green','#197a45'],['Orange','#bf4f0c'],['Red','#cc2f33'],['Slate','#475166']];
+const lum=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const darker=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*.95).toString(16).padStart(2,'0')).join('');
+const safe=h=>{while(1.05/(lum(h)+.05)<5)h=darker(h);return h}; // keeps white text readable
+$('menu').innerHTML=TH.map(t=>`<button type="button" role="menuitemradio" aria-checked="false" data-n="${t[0]}"><span class="sw" style="--s:${t[1]}"></span>${t[0]}<svg class="tick" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></button>`).join('')+'<label><span class="sw any"></span>Custom colour<input type="color" value="#cf2f63" aria-label="Custom colour"></label>';
+const hue=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)),M=Math.max(r,g,b),d=M-Math.min(r,g,b)||1;return Math.round(((M===r?(g-b)/d:M===g?2+(b-r)/d:4+(r-g)/d)*60+360)%360)};
+function setTheme(n,c,keep){
+  const st=document.documentElement.style;st.setProperty('--c',safe(c));st.setProperty('--turn',n==='Slate'?'0deg':(hue(c)-hue(TH[0][1])+540)%360-180+'deg');st.setProperty('--sat',n==='Slate'?.18:1);$('curSw').style.setProperty('--s',c);$('curName').textContent=n;
+  document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-checked',b.dataset.n===n));
+  if(keep)try{localStorage.setItem('ink-theme',n==='Custom'?c:n)}catch{}
+}
+let saved='';try{saved=localStorage.getItem('ink-theme')||''}catch{}
+/^#[0-9a-f]{6}$/i.test(saved)?setTheme('Custom',saved):setTheme(...(TH.find(t=>t[0]===saved)||TH[0]));
+const btn=$('themeBtn'),menu=$('menu'),items=[...menu.querySelectorAll('button,input')];
+const open=v=>{menu.classList.toggle('open',v);btn.setAttribute('aria-expanded',v);if(v)setTimeout(()=>(menu.querySelector('[aria-checked=true]')||items[0]).focus({preventScroll:true}),30)};
+btn.onclick=()=>open(!menu.classList.contains('open'));
+menu.onclick=e=>{const b=e.target.closest('button');if(!b)return;setTheme(...TH.find(t=>t[0]===b.dataset.n),true);open(false);btn.focus()};
+menu.querySelector('input').oninput=e=>setTheme('Custom',e.target.value,true);
+menu.onkeydown=e=>{const i=items.indexOf(document.activeElement),n=items.length,j={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key];if(j!==undefined){e.preventDefault();items[j].focus()}else if(e.key==='Tab')open(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){open(false);btn.focus()}});
+addEventListener('pointerdown',e=>{if(!e.target.closest('.theme'))open(false)});
+
+/* ---------- form: sign in, create account, reset ---------- */
+const MODES={
+  in:['Welcome back','Log in','First time here?','Create an account','Log in to carry on.'],
+  up:['Create your account','Sign up','Already have an account?','Log in','It starts with an email and a password.'],
+  reset:['Reset your password','Send reset link','Remembered it?','Log in','Enter your email to get a reset link.']};
+const u=$('user'),p=$('password'),go=$('go'),form=$('form');
+let mode='in',busy=false;
+const err=(i,m,s)=>{$(m).textContent=s;i.setAttribute('aria-invalid',!!s)};
+const clear=()=>{err(u,'uMsg','');err(p,'pMsg','');};
+const replay=e=>{e.classList.remove('sw2');void e.offsetWidth;e.classList.add('sw2')};
+function to(m){
+  const c=MODES[m];mode=m;clear();
+  $('fT').textContent=c[0];go.textContent=c[1];$('ask').textContent=c[2];$('swap').textContent=c[3];$('hP').textContent=c[4];
+  $('rowPass').hidden=m==='reset';$('rowKeep').hidden=m!=='in';$('demo').hidden=m!=='in';$('note').hidden=true;
+  p.autocomplete=m==='up'?'new-password':'current-password';
+  form.hidden=false;$('done').hidden=true;replay(form);
+  u.focus({preventScroll:true});
+}
+$('swap').onclick=()=>to(mode==='in'?'up':'in');$('forgot').onclick=()=>to('reset');$('again').onclick=()=>to('in');
+u.addEventListener('input',()=>err(u,'uMsg',''));p.addEventListener('input',()=>err(p,'pMsg',''));
+$('eye').onclick=()=>{const s=p.type==='password';p.type=s?'text':'password';$('eye').setAttribute('aria-pressed',s);$('eye').setAttribute('aria-label',s?'Hide password':'Show password')};
+form.onsubmit=async e=>{
+  e.preventDefault();if(busy)return;clear();
+  const mail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(u.value.trim());
+  if(!mail)err(u,'uMsg','Enter your full email, like you@company.com.');
+  if(mode!=='reset'&&!p.value)err(p,'pMsg',mode==='up'?'Choose a password.':'Enter your password.');
+  const bad=form.querySelector('[aria-invalid=true]');if(bad)return bad.focus();
+  if(mode==='reset'){$('note').textContent='Demo only, nothing was sent. In the live app, a reset link would now be on its way.';$('note').hidden=false;return}
+  busy=true;form.inert=true;go.classList.add('busy');go.textContent=mode==='up'?'Creating account':'Logging in';
+  await new Promise(r=>setTimeout(r,1500));
+  busy=false;form.inert=false;go.classList.remove('busy');go.textContent=MODES[mode][1];
+  if(mode==='in'&&p.value.toLowerCase()==='wrong'){err(p,'pMsg','That password doesn\'t match this account. Try again or reset it.');p.focus();p.select();return}
+  p.value='';form.hidden=true;$('done').hidden=false;$('dT').textContent=mode==='up'?'Account created':'You\'re logged in';$('dT').focus({preventScroll:true});
+};
+}
+</script>
+</body>
+</html>

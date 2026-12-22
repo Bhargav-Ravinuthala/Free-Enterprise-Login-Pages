@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cube stack sign in</title>
+<meta name="description" content="Full-screen sign in page for a sample data platform called Velora. A still picture of blue, orange and white 3D cubes on deep blue fills most of the screen under the headline A data platform made for you and a Watch demo button. A narrow black panel on the right holds the email and password form with a white pill button. A theme dropdown at the top right recolours the picture, links and highlights from presets or a custom colour. Also has sign up and password reset views.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+<style>
+@property --c{syntax:"<color>";inherits:true;initial-value:#4cb8f5}
+:root{--arr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 8h20M14.500 1.500 21 8l-6.500 6.500'/%3E%3C/svg%3E");color-scheme:dark;--ink:#fff;--mute:#5b6073;--line:#dde0ea;--bad:#ff8590;--ease:cubic-bezier(.2,.7,.2,1);transition:--c .6s}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;letter-spacing:-.025em;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){:root,*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(390px,27vw,560px);min-height:100vh;min-height:100dvh}
+.show{position:relative;isolation:isolate;overflow:hidden;margin-right:-34px;padding:clamp(28px,6vh,66px) 60px 40px clamp(36px,5.600vw,120px);background:#0a1ec0;color:#fff}
+.show img{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 100%;filter:hue-rotate(var(--turn,0deg)) saturate(var(--sat,1));transition:filter .6s}
+.show::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(60% 48% at 16% 16%,rgb(4 20 120/.24),transparent)}
+.show::before{z-index:0}.show>div{position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:13px;font-size:25px;font-weight:600;letter-spacing:-.02em}
+.words{margin:9.500vh 0 0 clamp(0px,4.300vw,90px)}.words p{margin:0 0 4px;font-size:18px;font-weight:600;letter-spacing:.005em}
+.show h2{font-size:clamp(40px,min(5vw,8.600vh),92px);line-height:1.180;font-weight:700;letter-spacing:-.035em}
+#watch{display:inline-flex;align-items:center;gap:10px;height:62px;margin-top:3.200vh;padding:0 27px 0 17px;border:0;border-radius:31px;background:#19191b;color:#fff;font-size:17px;font-weight:500;box-shadow:0 18px 26px -10px rgb(0 4 50/.65);transition:background .2s}#watch:hover{background:#333338}
+.side{position:relative;display:grid;grid-template-columns:minmax(0,400px);place-content:center;padding:92px clamp(26px,3.400vw,60px) 24px;border-radius:34px 0 0 0;border-left:1px solid rgb(255 255 255/.35);background:#000}
+.pie{display:block;margin-bottom:20px;color:#fff}
+h1{font-size:28px;font-weight:600;line-height:1.220;letter-spacing:-.015em;color:#fff;margin:0;text-wrap:balance}h1::after{content:"";display:block;width:88px;height:2px;margin:12px 0 15px 5px;background:var(--c)}
+.sub{margin:0 0 34px;font-weight:300;color:#b4b4bb;text-wrap:pretty}.note{overflow-wrap:anywhere;margin:-12px 0 20px;color:#b4b4bb}
+.f{margin-bottom:20px}.f>label{display:block;margin-bottom:8px;font-weight:500;color:#fff}
+.box{position:relative}
+.box input{width:100%;height:54px;padding:0 56px 0 19px;border:1.500px solid #d6d6dc;border-radius:6px;background:#000;color:#fff;outline:0;transition:border-color .2s,box-shadow .2s}
+.box input::placeholder{color:#a0a0a8;opacity:1;font-weight:300}.box input:hover{border-color:#fff}
+.box input:focus{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 26%,transparent)}
+.box input[aria-invalid=true]{border-color:var(--bad)}.box input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:inset 0 0 0 40px #000}
+#eye{position:absolute;right:5px;top:5px;width:44px;height:44px;border:0;border-radius:6px;background:none;color:#b4b4bb;display:grid;place-items:center}
+#eye:hover{color:var(--c)}#eye[aria-pressed=false] .cut{display:none}
+.msg{font-size:14px;color:var(--bad);margin-top:6px}.msg:empty{display:none}
+.row{margin:-16px 0 14px;text-align:right}
+.link{border:0;background:none;padding:0;min-height:44px;color:var(--c);font-weight:600;text-underline-offset:4px}.link:hover{text-decoration:underline}.row .link{font-weight:400;font-size:15px;color:#b4b4bb}.row .link:hover{color:var(--c)}
+.go{display:block;min-width:188px;height:57px;margin:0 auto;padding:0 38px;border:0;border-radius:29px;background:#fff;color:#111;font-weight:700;letter-spacing:.005em;text-transform:uppercase;transition:background .2s}.go:hover{background:var(--c)}.go:active,.go.busy{background:color-mix(in srgb,var(--c) 75%,#000)}.go.busy{pointer-events:none}
+#rowAlt{text-align:center}.or{margin:24px 0 14px;font-weight:300;color:#b4b4bb}.alt button{width:52px;height:52px;border:1px solid #55555d;border-radius:50%;background:none;color:#fff;font-size:21px;font-weight:700;transition:border-color .2s,color .2s}.alt button:hover{border-color:var(--c);color:var(--c)}
+.foot{margin:14px 0 0;text-align:center;font-weight:500;color:#fff}.demo{margin:0;text-align:center;font-size:13px;color:#96969e;text-wrap:balance}
+#done .go{margin:0}
+#film{width:min(620px,calc(100vw - 32px));padding:0;border:0;border-radius:22px;background:#19191b;color:#fff}#film::backdrop{background:rgb(0 2 30/.72)}#film .scr{display:grid;place-items:center;aspect-ratio:16/9;background:#000;color:#85858d}#film .txt{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px}#film p{margin:0;color:#c9c9cf}#film button{flex:none;height:44px;padding:0 22px;border:0;border-radius:22px;background:#fff;color:#111;font-weight:600}
+#themeBtn{background:#1b1b1e!important;box-shadow:0 0 0 1px #3a3a40!important;color:#fff}#menu{background:#1b1b1e!important;box-shadow:0 0 0 1px #3a3a40,0 24px 60px #000!important;color:#fff}#menu :is(button,label):hover{background:#2f2f34!important}
+@media(max-height:900px) and (min-width:981px){.side{padding-top:80px;padding-bottom:12px}.pie{width:32px;margin-bottom:12px}h1{font-size:25px}h1::after{margin:8px 0 10px 4px}.sub{margin-bottom:18px;font-size:15px}.f{margin-bottom:14px}.f>label{margin-bottom:5px}.box input{height:49px}#eye{top:2px}.row{margin:-10px 0 4px}.go{height:52px}.or{margin:14px 0 9px;font-size:15px}.alt button{width:46px;height:46px}.foot{margin-top:4px}.words{margin-top:7vh}}
+@media(max-height:760px) and (min-width:981px){.side{padding-top:70px}.pie{display:none}h1{font-size:22px}.sub{margin-bottom:10px;font-size:14px;line-height:1.350}.f{margin-bottom:8px}.box input{height:46px}#eye{top:1px}.row{margin-top:-6px;margin-bottom:0}.go{height:46px}.or{display:none}.alt{margin-top:10px}.foot{margin:0}.demo{font-size:12px;line-height:1.300}#watch{height:52px}.words{margin-top:4.500vh}}
+.theme{position:absolute;z-index:9;top:22px;right:24px}
+#themeBtn{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px 0 12px;border:0;border-radius:12px;background:#fff;font-weight:500;font-size:15px;box-shadow:0 8px 22px -8px rgb(40 50 130/.36)}
+.sw{flex:none;width:18px;height:18px;border-radius:50%;background:var(--s)}
+.sw.any{background:conic-gradient(#e5484d,#f5a524,#30a46c,#0091ff,#8e4ec6,#e5484d)}
+#themeBtn svg{transition:transform .25s var(--ease)}#themeBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#menu{position:absolute;right:0;top:52px;width:220px;padding:6px;border-radius:15px;background:#fff;box-shadow:0 24px 60px rgb(40 50 130/.3);visibility:hidden;opacity:0;transform:translateY(-6px);transition:transform .2s var(--ease),opacity .15s,visibility 0s .2s}
+#menu.open{visibility:visible;opacity:1;transform:none;transition:transform .25s var(--ease),opacity .15s}
+#menu button,#menu label{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:15px;text-align:left;cursor:pointer}
+#menu :is(button,label):hover{background:#f2f3f9}#menu label:focus-within{outline:2px solid var(--c)}
+#menu .tick{margin-left:auto;visibility:hidden}#menu [aria-checked=true] .tick{visibility:inherit}
+#menu input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+@media(max-width:980px){main{grid-template-columns:1fr}.show{min-height:min(560px,132vw);margin:0 0 -30px;padding:26px 22px 60px}.show img{object-position:18% 100%}.words{margin:52px 0 0}.words p{font-size:16px}.show h2{font-size:clamp(36px,10.200vw,64px)}#watch{height:54px;margin-top:18px}.side{grid-template-columns:minmax(0,480px);padding:44px 22px 30px;border:0;border-radius:30px 30px 0 0}.theme{top:20px;right:18px}}
+</style>
+<main>
+  <section class="show" aria-label="About Velora"><img src="cubes.jpg" alt=""><div><div class="logo"><svg width="32" height="32" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="M1 3h7.500l4.500 11.500L9.500 23Z"/><path d="M17.500 3H25L15.500 23h-4.200Z" opacity=".72"/></svg>Velora</div>
+    <div class="words"><p>Powerful. Secure. Trusted.</p><h2>A data platform<br>made for you.</h2><button id="watch" type="button"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#6b6567"/><path d="M13 10.500v13l11-6.500Z" fill="#fff"/></svg>Watch demo</button></div></div></section>
+  <section class="side" aria-label="Your account">
+    <form id="form" novalidate>
+      <svg class="pie" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="none" stroke="#66666e"/><path d="M19 7a12 12 0 1 0 12 12H19Z" fill="currentColor"/></svg>
+      <h1 id="fT">Speed up your data science workflow</h1><p class="sub" id="hP">Clean, predict and deploy in one place with the Velora data platform.</p>
+      <p class="note" id="note" role="status" hidden></p>
+      <div class="f"><label for="user">Email Address</label><div class="box"><input id="user" type="email" autocomplete="username" placeholder="Please enter your email" aria-describedby="uMsg"></div><div class="msg" id="uMsg" role="alert"></div></div>
+      <div class="f" id="rowPass"><label for="password">Password</label><div class="box"><input id="password" type="password" autocomplete="current-password" placeholder="Please enter your password" aria-describedby="pMsg"><button id="eye" type="button" aria-label="Show password" aria-pressed="false"><svg width="25" height="25" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" aria-hidden="true"><path d="M2 11s3.200-6 9-6 9 6 9 6-3.200 6-9 6-9-6-9-6Z"/><circle cx="11" cy="11" r="2.700"/><path class="cut" d="M3.500 3.500l15 15"/></svg></button></div><div class="msg" id="pMsg" role="alert"></div></div>
+      <div class="row" id="rowKeep"><button class="link" type="button" id="forgot">Forgot password?</button></div>
+      <button class="go" id="go">Sign in now</button>
+      <div id="rowAlt"><div class="or">Or continue with</div><div class="alt"><button type="button" aria-label="Continue with Google" title="Continue with Google">G</button></div></div>
+      <p class="foot"><span id="ask">Not a member yet?</span> <button class="link" type="button" id="swap">Sign up</button></p>
+      <p class="demo" id="demo">Demo: any details work. Use <b>wrong</b> as the password to see an error.</p>
+    </form>
+    <div id="done" hidden><h1 id="dT" tabindex="-1" style="outline:0">You're signed in</h1><p class="sub">Your data workspace would open here.</p><button class="go" id="again" type="button">Back to sign in</button></div>
+  </section>
+  <dialog id="film" aria-label="Demo video"><div class="scr"><svg width="70" height="70" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="currentColor"/><path d="M13.500 11v12l10-6Z" fill="currentColor"/></svg></div><div class="txt"><p>Your demo video goes here.</p><button type="button" id="shut">Close</button></div></dialog>
+  <div class="theme">
+    <button id="themeBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><span class="sw" id="curSw"></span><span id="curName">Blue</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg></button>
+    <div id="menu" role="menu" aria-label="Theme colour"></div>
+  </div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- themes: one base colour, every other shade is mixed from it in the CSS ---------- */
+const TH=[['Blue','#4cb8f5'],['Violet','#a78bff'],['Pink','#ff7ac2'],['Coral','#ff7d70'],['Amber','#ffb03a'],['Green','#52d483'],['Teal','#35d6cf'],['Slate','#a9b4c6']];
+const lum=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const lighter=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)+(255-parseInt(h.substr(i,2),16))*.06).toString(16).padStart(2,'0')).join('');
+const safe=h=>{while((lum(h)+.05)/.0603<5.5)h=lighter(h);return h}; // keeps the colour bright enough on black, and black text readable on it
+$('menu').innerHTML=TH.map(t=>`<button type="button" role="menuitemradio" aria-checked="false" data-n="${t[0]}"><span class="sw" style="--s:${t[1]}"></span>${t[0]}<svg class="tick" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></button>`).join('')+'<label><span class="sw any"></span>Custom colour<input type="color" value="#4cb8f5" aria-label="Custom colour"></label>';
+const hue=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)),M=Math.max(r,g,b),d=M-Math.min(r,g,b)||1;return Math.round(((M===r?(g-b)/d:M===g?2+(b-r)/d:4+(r-g)/d)*60+360)%360)};
+function setTheme(n,c,keep){
+  const st=document.documentElement.style;st.setProperty('--c',safe(c));st.setProperty('--turn',n==='Slate'||n==='Blue'?'0deg':(hue(c)-230+540)%360-180+'deg');st.setProperty('--sat',n==='Slate'?.22:n==='Blue'?1:.85);$('curSw').style.setProperty('--s',c);$('curName').textContent=n;
+  document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-checked',b.dataset.n===n));
+  if(keep)try{localStorage.setItem('rings-theme',n==='Custom'?c:n)}catch{}
+}
+let saved='';try{saved=localStorage.getItem('rings-theme')||''}catch{}
+/^#[0-9a-f]{6}$/i.test(saved)?setTheme('Custom',saved):setTheme(...(TH.find(t=>t[0]===saved)||TH[0]));
+const btn=$('themeBtn'),menu=$('menu'),items=[...menu.querySelectorAll('button,input')];
+const open=v=>{menu.classList.toggle('open',v);btn.setAttribute('aria-expanded',v);if(v)setTimeout(()=>(menu.querySelector('[aria-checked=true]')||items[0]).focus({preventScroll:true}),30)};
+btn.onclick=()=>open(!menu.classList.contains('open'));
+menu.onclick=e=>{const b=e.target.closest('button');if(!b)return;setTheme(...TH.find(t=>t[0]===b.dataset.n),true);open(false);btn.focus()};
+menu.querySelector('input').oninput=e=>setTheme('Custom',e.target.value,true);
+menu.onkeydown=e=>{const i=items.indexOf(document.activeElement),n=items.length,j={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key];if(j!==undefined){e.preventDefault();items[j].focus()}else if(e.key==='Tab')open(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){open(false);btn.focus()}});
+addEventListener('pointerdown',e=>{if(!e.target.closest('.theme'))open(false)});
+
+/* ---------- demo video window ---------- */
+$('watch').onclick=()=>$('film').showModal();$('shut').onclick=()=>$('film').close();
+$('film').onclick=e=>{if(e.target===$('film'))$('film').close()};
+
+/* ---------- form: sign in, create account, reset ---------- */
+const MODES={
+  in:['Speed up your data science workflow','Sign in now','Not a member yet?','Sign up','Clean, predict and deploy in one place with the Velora data platform.'],
+  up:['Create your account','Sign up now','Already a member?','Login','Bring your data in and start building in minutes.'],
+  reset:['Reset your password','Send reset link','Remembered it?','Login','Enter your email to get a reset link.']};
+const u=$('user'),p=$('password'),go=$('go'),form=$('form');
+let mode='in',busy=false,quick=false; // quick: Google, no fields needed
+const err=(i,m,s)=>{$(m).textContent=s;i.setAttribute('aria-invalid',!!s)};
+const clear=()=>{err(u,'uMsg','');err(p,'pMsg','');};
+const replay=e=>{e.classList.remove('sw2');void e.offsetWidth;e.classList.add('sw2')};
+function to(m){
+  const c=MODES[m];mode=m;clear();
+  $('fT').textContent=c[0];go.textContent=c[1];$('ask').textContent=c[2];$('swap').textContent=c[3];$('hP').textContent=c[4];
+  $('rowPass').hidden=$('rowAlt').hidden=m==='reset';$('rowKeep').hidden=$('demo').hidden=m!=='in';$('note').hidden=true;
+  p.autocomplete=m==='up'?'new-password':'current-password';
+  form.hidden=false;$('done').hidden=true;replay(form);
+  u.focus({preventScroll:true});
+}
+$('swap').onclick=()=>to(mode==='in'?'up':'in');$('forgot').onclick=()=>to('reset');$('again').onclick=()=>to('in');
+u.addEventListener('input',()=>err(u,'uMsg',''));p.addEventListener('input',()=>err(p,'pMsg',''));
+$('eye').onclick=()=>{const s=p.type==='password';p.type=s?'text':'password';$('eye').setAttribute('aria-pressed',s);$('eye').setAttribute('aria-label',s?'Hide password':'Show password')};
+form.onsubmit=async e=>{
+  e.preventDefault();if(busy)return;clear();
+  const mail=quick||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(u.value.trim());
+  if(!mail)err(u,'uMsg','Enter your full email, like you@company.com.');
+  if(mode!=='reset'&&!quick&&!p.value)err(p,'pMsg',mode==='up'?'Choose a password.':'Enter your password.');
+  const bad=form.querySelector('[aria-invalid=true]');if(bad)return bad.focus();
+  if(mode==='reset'){$('note').textContent='Demo only, nothing was sent. In the live app, a reset link would now be on its way.';$('note').hidden=false;return}
+  busy=true;form.inert=true;go.classList.add('busy');go.textContent=mode==='up'?'Creating account':'Signing in';
+  await new Promise(r=>setTimeout(r,1500));
+  busy=false;form.inert=false;go.classList.remove('busy');go.textContent=MODES[mode][1];
+  const fast=quick;quick=false;
+  if(mode==='in'&&!fast&&p.value.toLowerCase()==='wrong'){err(p,'pMsg','That password doesn\'t match this account. Try again or reset it.');p.focus();p.select();return}
+  p.value='';form.hidden=true;$('done').hidden=false;$('dT').textContent=mode==='up'?'Account created':'You\'re signed in';$('dT').focus({preventScroll:true});
+};
+document.querySelectorAll('.alt button').forEach(b=>b.onclick=()=>{if(busy)return;quick=true;form.requestSubmit()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calm sign in</title>
+<meta name="description" content="Full-screen login page for a sample healthcare brand called Velora. A quiet centred form with soft grey fields and a black button sits on white beside a still photo of a green plant against a sunlit wall, with a frosted glass message card over it. A language menu switches the page between English, Spanish, French and Hindi, and a theme dropdown at the top right recolours it from presets or a custom colour.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
+<style>
+@property --c{syntax:"<color>";inherits:true;initial-value:#2f7a47}
+:root{color-scheme:light;--ink:#0c0d0c;--mute:#5d625f;--bad:#c4213a;--ease:cubic-bezier(.2,.7,.2,1);transition:--c .6s}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 Inter,"Noto Sans Devanagari",Calibri,system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){:root,*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{position:relative;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(440px,41fr) 59fr}
+.side{display:grid;grid-template-rows:auto 1fr auto;justify-content:center;grid-template-columns:minmax(0,420px);padding:34px 24px 24px}
+.head{display:flex;justify-content:space-between;align-items:center}
+.word{font-size:25px;font-weight:700;letter-spacing:-.02em}.word span{color:var(--c)}
+.pop{position:relative}
+.menu{position:absolute;right:0;top:50px;width:210px;padding:6px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgb(20 30 25/.07),0 24px 60px rgb(20 30 25/.26);visibility:hidden;opacity:0;transform:translateY(-6px);transition:transform .2s var(--ease),opacity .15s,visibility 0s .2s;z-index:20}
+.menu.open{visibility:visible;opacity:1;transform:none;transition:transform .25s var(--ease),opacity .15s}
+.menu button,.menu label{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:15px;text-align:left;cursor:pointer}
+.menu :is(button,label):hover{background:#f2f4f3}.menu label:focus-within{outline:2px solid var(--c)}
+.menu .tick{margin-left:auto;visibility:hidden}.menu [aria-checked=true] .tick{visibility:inherit}
+.menu input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.trig{display:flex;align-items:center;gap:9px;height:44px;padding:0 12px;border:0;border-radius:12px;background:none;font-weight:500;font-size:15px}.trig:hover{background:#f2f4f3}
+.trig svg:last-child{transition:transform .25s var(--ease)}.trig[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.mid{align-self:center;padding:24px 0;text-align:center}
+h1{font-size:34px;font-weight:700;letter-spacing:.06em;line-height:1.25;margin-bottom:10px}
+h1:lang(hi),h2:lang(hi){letter-spacing:0}
+.sub{margin:0 auto 32px;max-width:22em;text-wrap:balance}
+.f{margin-bottom:16px;text-align:left}
+.box{position:relative}
+.box input{width:100%;height:58px;padding:0 56px 0 20px;border:1.5px solid transparent;border-radius:13px;background:#f3f5f6;outline:0;transition:border-color .2s,background .2s,box-shadow .2s}
+.box input::placeholder{color:#616664;opacity:1}
+.box input:hover{background:#ebeeef}
+.box input:focus{border-color:var(--c);background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 14%,transparent)}
+.box input[aria-invalid=true]{border-color:var(--bad)}
+#eye{position:absolute;right:7px;top:7px;width:44px;height:44px;border:0;border-radius:9px;background:none;color:var(--mute);display:grid;place-items:center}
+#eye:hover{color:var(--c)}#eye[aria-pressed=false] .cut{display:none}
+.msg{font-size:14px;color:var(--bad);margin:6px 0 0 4px}.msg:empty{display:none}
+.link{border:0;background:none;padding:0;min-height:44px;color:var(--c);font-weight:500;text-underline-offset:4px}.link:hover{text-decoration:underline}
+.row{display:flex;margin:-6px 0 10px}
+.note{margin:0 0 18px;color:var(--mute)}
+.go{width:100%;height:58px;border:0;border-radius:13px;background:#0a0b0a;color:#fff;font-weight:500;transition:background .2s}.go:hover{background:color-mix(in srgb,var(--c) 55%,#0a0b0a)}.go:active,.go.busy{background:color-mix(in srgb,var(--c) 38%,#0a0b0a)}.go.busy{pointer-events:none}
+.help{margin:34px 0 0;color:var(--mute)}.help a{display:inline-block;padding:4px;color:var(--c);font-weight:500;text-decoration:none}.help a:hover{text-decoration:underline;text-underline-offset:4px}
+.demo{margin:12px 0 0;font-size:13px;color:var(--mute);text-wrap:balance}
+.legal{margin:0;text-align:center;font-size:13px;color:var(--mute)}
+@media(max-height:760px) and (min-width:861px){.side{padding-top:18px;padding-bottom:12px}.mid{padding:8px 0}.sub{margin-bottom:18px}.box input,.go{height:52px}#eye{top:4px}.f{margin-bottom:12px}.help{margin-top:16px}}
+.show{position:relative;overflow:hidden;display:grid;place-items:center;padding:96px 32px 40px;background:#dedbd6}
+.show>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+/* a light wash over the wall; dark leaves barely change under it */
+.show::before{content:"";position:absolute;z-index:1;inset:0;background:color-mix(in srgb,var(--c) 30%,#fff);mix-blend-mode:multiply;opacity:var(--tint,0);transition:opacity .6s}
+.glass{position:relative;z-index:2;width:min(100%,540px);margin-left:3%;padding:46px 44px 44px;border-radius:20px;color:#fff;text-align:center;background:color-mix(in srgb,color-mix(in srgb,var(--c) 26%,#3a403d) 62%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgb(255 255 255/.24),0 24px 60px -24px rgb(20 30 25/.5)}
+.glass svg{display:block;margin:0 0 14px}
+h2{font-size:clamp(25px,2.300vw,33px);font-weight:300;line-height:1.250;letter-spacing:-.01em}
+.glass p{margin:20px auto 0;max-width:24em;text-wrap:balance}
+.theme{position:absolute;z-index:9;top:32px;right:32px}
+#themeBtn{background:#fff;box-shadow:0 6px 20px rgb(20 30 25/.16)}
+.sw{flex:none;width:18px;height:18px;border-radius:50%;background:var(--s)}
+.sw.any{background:conic-gradient(#e5484d,#f5a524,#30a46c,#0091ff,#8e4ec6,#e5484d)}
+@media(max-width:860px){
+  main{grid-template-columns:1fr;grid-template-rows:auto 1fr}.side{padding:20px 24px 22px}.show{order:-1;padding:76px 20px 24px}.show>img{object-position:92% 50%}
+  .glass{margin:0;padding:22px 22px 24px}.glass svg{width:26px;margin-bottom:6px}.glass p{display:none}h2{font-size:22px}.theme{top:16px;right:16px}.mid{padding:34px 0 24px}
+}
+</style>
+<main>
+  <section class="side">
+    <div class="head"><div class="word">Vel<span>ora</span></div>
+      <div class="pop"><button class="trig" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.500" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5 5 5 11 0 16-5-5-5-11 0-16Z"/></svg><span id="langNow">En</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg></button><div class="menu" id="langMenu" role="menu" aria-label="Language"></div></div></div>
+    <div class="mid">
+      <form id="form" novalidate>
+        <h1 id="fT"></h1><p class="sub" id="fS"></p><p class="note" id="note" role="status" hidden></p>
+        <div class="f"><div class="box"><input id="user" type="email" autocomplete="username" aria-describedby="uMsg"></div><div class="msg" id="uMsg" role="alert"></div></div>
+        <div class="f" id="rowPass"><div class="box"><input id="password" type="password" autocomplete="current-password" aria-describedby="pMsg"><button id="eye" type="button" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" aria-hidden="true"><path d="M2 11s3.200-6 9-6 9 6 9 6-3.200 6-9 6-9-6-9-6Z"/><circle cx="11" cy="11" r="2.700"/><path class="cut" d="M3.500 3.500l15 15"/></svg></button></div><div class="msg" id="pMsg" role="alert"></div></div>
+        <div class="row"><button class="link" type="button" id="forgot"></button></div>
+        <button class="go" id="go"></button>
+      </form>
+      <div id="done" hidden><h1 id="dT" tabindex="-1" style="outline:0"></h1><p class="sub" id="dS"></p><button class="go" id="again" type="button"></button></div>
+      <p class="help"><span id="hT"></span><br><a href="mailto:support@velora.example">support@velora.example</a></p>
+      <p class="demo" id="demo"></p>
+    </div>
+    <p class="legal" id="legal"></p>
+  </section>
+  <section class="show"><img src="plant.jpg" alt="">
+    <div class="glass"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M19 3a16 16 0 1 1-13.900 8"/></svg><h2 id="gT"></h2><p id="gS"></p></div>
+  </section>
+  <div class="theme pop">
+    <button class="trig" id="themeBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><span class="sw" id="curSw"></span><span id="curName"></span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg></button>
+    <div class="menu" id="menu" role="menu" aria-label="Theme colour"></div>
+  </div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch{return''}};
+const TICK='<svg class="tick" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg>';
+
+/* ---------- small dropdown used for both language and theme ---------- */
+function dropdown(btn,menu,pick){
+  const items=()=>[...menu.querySelectorAll('button,input')];
+  const open=v=>{menu.classList.toggle('open',v);btn.setAttribute('aria-expanded',v);if(v)setTimeout(()=>(menu.querySelector('[aria-checked=true]')||items()[0]).focus({preventScroll:true}),30)};
+  btn.onclick=()=>open(!menu.classList.contains('open'));
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(b.dataset.n);open(false);btn.focus()}});
+  menu.addEventListener('keydown',e=>{const l=items(),i=l.indexOf(document.activeElement),n=l.length,j={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key];if(j!==undefined){e.preventDefault();l[j].focus()}else if(e.key==='Tab')open(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){open(false);btn.focus()}});
+  addEventListener('pointerdown',e=>{if(!menu.parentNode.contains(e.target))open(false)});
+}
+const mark=(menu,n)=>menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b.dataset.n===n));
+
+/* ---------- theme ---------- */
+const TH=[['Leaf','#2f7a47'],['Teal','#0c7a80'],['Blue','#2563c9'],['Violet','#6a48c4'],['Rose','#b43a62'],['Clay','#a9512b'],['Olive','#66701c'],['Slate','#4b596b']];
+const lum=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const safe=h=>{while(1.05/(lum(h)+.05)<4.8)h='#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*.95).toString(16).padStart(2,'0')).join('');return h}; // keeps links readable on white
+$('menu').innerHTML=TH.map(t=>`<button type="button" role="menuitemradio" data-n="${t[0]}"><span class="sw" style="--s:${t[1]}"></span>${t[0]}${TICK}</button>`).join('')+'<label><span class="sw any"></span>Custom colour<input type="color" value="#2f7a47" aria-label="Custom colour"></label>';
+function setTheme(n,c){const s=document.documentElement.style;s.setProperty('--c',safe(c));s.setProperty('--tint',n==='Leaf'?0:1);$('curSw').style.setProperty('--s',c);$('curName').textContent=n;mark($('menu'),n)}
+dropdown($('themeBtn'),$('menu'),n=>{setTheme(...TH.find(t=>t[0]===n));store('calm-theme',n)});
+$('menu').querySelector('input').oninput=e=>{setTheme('Custom',e.target.value);store('calm-theme',e.target.value)};
+const st=store('calm-theme');/^#[0-9a-f]{6}$/i.test(st)?setTheme('Custom',st):setTheme(...(TH.find(t=>t[0]===st)||TH[0]));
+
+/* ---------- words, in four languages ---------- */
+const L={
+en:{n:'English',hi:'Hello!',sub:'To log in, enter your email address and password.',em:'Your email address',pw:'Your password',forgot:'Forgot password?',next:'Next step',wait:'Checking your details',help:'Need a hand? Write to us at',legal:'All rights reserved, Velora 2026',gT:'Good care starts with a clear picture',gS:'Results, visits and notes for each patient, together in one place.',
+  rT:'Reset password',rS:'Enter your email address to get a reset link.',send:'Send reset link',back:'Back to log in',sent:'Demo only, nothing was sent. In the live app, a reset link would now be on its way.',eE:'Enter your full email, like you@example.com.',eP:'Enter your password.',eW:"That password doesn't match this account. Try again or reset it.",dT:'Welcome back',dS:'This is where your patient list would open.',show:'Show password',hide:'Hide password',demo:'Demo: any details work. Use <b>wrong</b> as the password to see an error.'},
+es:{n:'Español',hi:'¡Hola!',sub:'Para iniciar sesión, escribe tu correo electrónico y tu contraseña.',em:'Tu correo electrónico',pw:'Tu contraseña',forgot:'¿Olvidaste tu contraseña?',next:'Siguiente paso',wait:'Comprobando tus datos',help:'¿Necesitas ayuda? Escríbenos a',legal:'Todos los derechos reservados, Velora 2026',gT:'Una buena atención empieza por una visión clara',gS:'Resultados, visitas y notas de cada paciente, en un solo lugar.',
+  rT:'Restablecer contraseña',rS:'Escribe tu correo electrónico para recibir un enlace.',send:'Enviar enlace',back:'Volver a iniciar sesión',sent:'Solo es una demostración, no se ha enviado nada. En la aplicación real, el enlace ya estaría en camino.',eE:'Escribe tu correo completo, como tu@ejemplo.com.',eP:'Escribe tu contraseña.',eW:'Esa contraseña no coincide con esta cuenta. Inténtalo de nuevo o restablécela.',dT:'Te damos la bienvenida',dS:'Aquí se abriría tu lista de pacientes.',show:'Mostrar contraseña',hide:'Ocultar contraseña',demo:'Demostración: sirve cualquier dato. Usa <b>wrong</b> como contraseña para ver un error.'},
+fr:{n:'Français',hi:'Bonjour !',sub:'Pour vous connecter, saisissez votre adresse e‑mail et votre mot de passe.',em:'Votre adresse e‑mail',pw:'Votre mot de passe',forgot:'Mot de passe oublié ?',next:'Étape suivante',wait:'Vérification en cours',help:"Besoin d'aide ? Écrivez-nous à",legal:'Tous droits réservés, Velora 2026',gT:'De bons soins commencent par une vision claire',gS:'Résultats, visites et notes de chaque patient, réunis au même endroit.',
+  rT:'Réinitialiser le mot de passe',rS:'Saisissez votre adresse e‑mail pour recevoir un lien.',send:'Envoyer le lien',back:'Retour à la connexion',sent:"Démonstration : rien n'a été envoyé. Dans l'application réelle, un lien serait en route.",eE:'Saisissez votre adresse complète, par exemple vous@exemple.com.',eP:'Saisissez votre mot de passe.',eW:'Ce mot de passe ne correspond pas à ce compte. Réessayez ou réinitialisez-le.',dT:'Bon retour',dS:"Votre liste de patients s'ouvrirait ici.",show:'Afficher le mot de passe',hide:'Masquer le mot de passe',demo:'Démonstration : tout identifiant convient. Utilisez <b>wrong</b> comme mot de passe pour voir une erreur.'},
+hi:{n:'हिन्दी',hi:'नमस्ते!',sub:'लॉग इन करने के लिए अपना ईमेल और पासवर्ड दर्ज करें।',em:'आपका ईमेल पता',pw:'आपका पासवर्ड',forgot:'पासवर्ड भूल गए?',next:'अगला चरण',wait:'जानकारी जाँची जा रही है',help:'मदद चाहिए? हमें लिखें',legal:'सर्वाधिकार सुरक्षित, Velora 2026',gT:'अच्छी देखभाल साफ़ जानकारी से शुरू होती है',gS:'हर मरीज़ की रिपोर्ट, मुलाक़ातें और नोट्स, एक ही जगह पर।',
+  rT:'पासवर्ड रीसेट करें',rS:'रीसेट लिंक पाने के लिए अपना ईमेल दर्ज करें।',send:'रीसेट लिंक भेजें',back:'लॉग इन पर वापस जाएँ',sent:'यह सिर्फ़ डेमो है, कुछ नहीं भेजा गया। असली ऐप में लिंक अब भेज दिया जाता।',eE:'अपना पूरा ईमेल दर्ज करें, जैसे you@example.com।',eP:'अपना पासवर्ड दर्ज करें।',eW:'यह पासवर्ड इस खाते से मेल नहीं खाता। फिर कोशिश करें या इसे रीसेट करें।',dT:'फिर से स्वागत है',dS:'यहाँ आपके मरीज़ों की सूची खुलेगी।',show:'पासवर्ड दिखाएँ',hide:'पासवर्ड छिपाएँ',demo:'डेमो: कोई भी जानकारी चलेगी। गड़बड़ी देखने के लिए पासवर्ड में <b>wrong</b> लिखें।'}};
+const u=$('user'),p=$('password'),go=$('go'),form=$('form');
+let lang='en',reset=false,busy=false,eU='',eP='',sent=false;
+function paint(){ // writes every word on the page for the current language and view
+  const t=L[lang],set=(i,v)=>$(i).textContent=v;document.documentElement.lang=lang;set('langNow',lang[0].toUpperCase()+lang[1]);
+  set('fT',reset?t.rT:t.hi);set('fS',reset?t.rS:t.sub);set('go',busy?t.wait:reset?t.send:t.next);set('forgot',reset?t.back:t.forgot);
+  set('hT',t.help);set('legal',t.legal);set('gT',t.gT);set('gS',t.gS);set('dT',t.dT);set('dS',t.dS);set('again',t.back);
+  u.placeholder=u.ariaLabel=t.em;p.placeholder=p.ariaLabel=t.pw;$('eye').ariaLabel=p.type==='password'?t.show:t.hide;$('demo').innerHTML=t.demo;
+  set('uMsg',eU&&t[eU]);set('pMsg',eP&&t[eP]);u.setAttribute('aria-invalid',!!eU);p.setAttribute('aria-invalid',!!eP);
+  $('rowPass').hidden=reset;$('demo').hidden=reset||form.hidden;$('note').hidden=!sent;set('note',sent?t.sent:'');mark($('langMenu'),lang);
+}
+$('langMenu').innerHTML=Object.entries(L).map(([k,v])=>`<button type="button" role="menuitemradio" data-n="${k}" lang="${k}">${v.n}${TICK}</button>`).join('');
+dropdown($('langBtn'),$('langMenu'),k=>{lang=k;store('calm-lang',k);paint()});
+if(Object.hasOwn(L,store('calm-lang')))lang=store('calm-lang');
+paint();
+
+/* ---------- form ---------- */
+u.addEventListener('input',()=>{eU='';paint()});p.addEventListener('input',()=>{eP='';paint()});
+$('eye').onclick=()=>{p.type=p.type==='password'?'text':'password';$('eye').setAttribute('aria-pressed',p.type==='text');paint()};
+$('forgot').onclick=()=>{reset=!reset;eU=eP='';sent=false;paint();u.focus({preventScroll:true})};
+$('again').onclick=()=>{form.hidden=false;$('done').hidden=true;paint();u.focus({preventScroll:true})};
+form.onsubmit=async e=>{e.preventDefault();if(busy)return;
+  eU=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(u.value.trim())?'':'eE';eP=reset||p.value?'':'eP';sent=reset&&!eU;paint();
+  if(eU)return u.focus();if(eP)return p.focus();if(reset)return;
+  busy=true;form.inert=true;go.classList.add('busy');paint();await new Promise(r=>setTimeout(r,1400));busy=false;form.inert=false;go.classList.remove('busy');
+  if(p.value.toLowerCase()==='wrong'){eP='eW';paint();p.focus();p.select();return}
+  p.value='';form.hidden=true;$('done').hidden=false;paint();$('dT').focus({preventScroll:true})};
+}
+</script>
+</body>
+</html>

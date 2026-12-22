@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Soft shapes login</title>
+<meta name="description" content="Full-screen login page for a sample brand. A white form with labels set into the field borders, Facebook, Google and Apple buttons is on the left. A rounded panel on the right holds a still picture of soft indigo and lilac glowing shapes with the headline Start Your Journey With Us and a row of placeholder partner logos. A theme dropdown at the top right recolours the shapes, button and links. Also has sign up and password reset views.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<style>
+@property --c{syntax:"<color>";inherits:true;initial-value:#3b39e3}
+:root{transition:--c .5s}*{box-sizing:border-box;min-width:0}
+body{margin:0;font:400 16px/1.5 Poppins,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{text-wrap:balance}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}[hidden]{display:none!important}
+main{position:relative;isolation:isolate;min-height:100vh;min-height:100dvh}
+.wash{position:absolute;inset:0;background:var(--c);mix-blend-mode:color;opacity:var(--wash,0);transition:opacity .5s;pointer-events:none}
+.v{width:30px;height:30px;flex:none}.logo{display:flex;align-items:center;gap:11px}
+.box{position:relative}.box input{width:100%;padding-right:54px;outline:0;transition:border-color .2s,box-shadow .2s,background .2s}.box input::placeholder{opacity:1}
+#eye{position:absolute;right:5px;top:50%;margin-top:-22px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}#eye[aria-pressed=false] .cut{display:none}
+.msg{font-size:14px;margin-top:6px}.msg:empty{display:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.keep{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.keep input{width:19px;height:19px;margin:0;accent-color:var(--c)}
+.link{border:0;background:none;padding:0;min-height:44px;text-underline-offset:4px}.link:hover{text-decoration:underline}
+.go{border:0;transition:background .2s,color .2s}.go.busy{pointer-events:none;opacity:.8}.note{overflow-wrap:anywhere}.demo{font-size:13px;text-wrap:balance}
+.theme{position:absolute;z-index:9;top:28px;right:32px}
+#themeBtn{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px 0 12px;border:0;border-radius:12px;background:var(--tb,#fff);color:var(--ti,#15131c);font-weight:500;font-size:15px;box-shadow:var(--ts,0 8px 22px -8px rgb(20 10 40/.4))}
+.sw{flex:none;width:18px;height:18px;border-radius:50%;background:var(--s)}.sw.any{background:conic-gradient(#e5484d,#f5a524,#30a46c,#0091ff,#8e4ec6,#e5484d)}
+#themeBtn svg{transition:transform .25s}#themeBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#menu{position:absolute;right:0;top:52px;width:220px;padding:6px;border-radius:15px;background:var(--tb,#fff);color:var(--ti,#15131c);box-shadow:var(--ts,0 0 0 0 #0000),0 24px 60px rgb(20 10 40/.35);visibility:hidden;opacity:0;transform:translateY(-6px);transition:transform .2s,opacity .15s,visibility 0s .2s}
+#menu.open{visibility:visible;opacity:1;transform:none;transition:transform .25s,opacity .15s}
+#menu button,#menu label{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:15px;font-weight:500;text-align:left;cursor:pointer}
+#menu :is(button,label):hover{background:color-mix(in srgb,currentColor 9%,transparent)}#menu label:focus-within{outline:2px solid var(--c)}
+#menu .tick{margin-left:auto;visibility:hidden}#menu [aria-checked=true] .tick{visibility:inherit}#menu input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){:root,*,*::before,*::after{animation:none!important;transition:none!important}}
+
+body{background:#fff;color:#161618}:root{--bad:#b3183f}
+main{display:grid;grid-template-columns:1fr 49%}
+.side{display:grid;place-items:center;padding:30px clamp(28px,6.500vw,150px)}.in{width:100%;max-width:600px}
+h1{font-size:47px;line-height:1.2;font-weight:500;letter-spacing:-.01em}.sub{margin:14px 0 44px;font-size:18px;color:#66676c}.note{margin:-18px 0 26px;color:#66676c}
+.f{position:relative;margin-bottom:28px}.f>label{position:absolute;z-index:1;left:15px;top:-13px;padding:0 5px;background:#fff;font-weight:500}
+.box input{height:64px;padding-left:19px;border:1.500px solid #8c8d92;border-radius:18px;background:none;font-size:18px}.box input::placeholder{color:#6c6d72}.box input:hover{border-color:#3e3f44}.box input:focus{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 15%,transparent)}.box input[aria-invalid=true]{border-color:var(--bad)}.msg{color:var(--bad);margin-left:19px}#eye{right:11px;color:#5a5b60}
+.row{margin:-2px 0 24px}.row .link,.foot .link{color:var(--c);font-weight:600}.keep input{appearance:none;display:grid;place-items:center;width:24px;height:24px;border:2px solid #161618;border-radius:4px;cursor:pointer}.keep input:checked{background:var(--c);border-color:var(--c)}.keep input:checked::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.go{width:100%;height:56px;border-radius:18px;background:var(--c);color:#fff;font-weight:500;font-size:17px}.go:hover{background:color-mix(in srgb,var(--c) 82%,#000)}
+.foot{margin-top:10px;text-align:center}.demo{text-align:center;color:#66676c}
+.or{display:flex;align-items:center;gap:20px;margin:26px 0;color:#66676c}.or::before,.or::after{content:"";flex:1;height:1px;background:#dfe0e4}
+.alt{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}.alt button{height:60px;border:1.500px solid #8c8d92;border-radius:18px;background:#fff;font-weight:500;font-size:17px;transition:border-color .2s,color .2s}.alt button:hover{border-color:var(--c);color:var(--c)}
+.show{position:relative;isolation:isolate;overflow:hidden;margin:14px 14px 14px 0;border-radius:30px;background:#5a58f2;color:#fff}.show>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;filter:hue-rotate(var(--turn,0deg)) saturate(var(--sat,1));transition:filter .6s}
+.show::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(color-mix(in srgb,var(--c) 62%,transparent),transparent 34%),linear-gradient(transparent 66%,color-mix(in srgb,var(--c) 70%,transparent))}
+.show h2{position:absolute;left:clamp(24px,3.900vw,84px);top:clamp(76px,9.500vh,110px);font-size:clamp(34px,3.250vw,60px);line-height:1.2;font-weight:400;letter-spacing:-.005em}
+.with{position:absolute;left:clamp(24px,3.900vw,84px);right:clamp(24px,3.500vw,76px);bottom:clamp(34px,7vh,84px);text-align:center}.with p{margin-bottom:26px;font-weight:500}.with div{display:flex;justify-content:space-between;align-items:center;gap:14px}.with svg{height:36px;width:auto;max-width:22%}
+.theme{top:36px;right:36px}
+@media(max-height:930px) and (min-width:961px){h1{font-size:39px}.sub{margin:5px 0 30px;font-size:17px}.f{margin-bottom:22px}.box input{height:57px}.row{margin:-8px 0 12px}.go{height:52px}.foot{margin-top:4px}.or{margin:14px 0}.alt button{height:52px}}
+@media(max-height:760px) and (min-width:961px){.side{padding-top:10px;padding-bottom:10px}h1{font-size:32px}.sub{margin:0 0 24px;font-size:16px}.f{margin-bottom:18px}.box input{height:50px}.row{margin:-8px 0 6px}.go{height:48px}.foot{margin-top:0}.or{margin:8px 0}.alt button{height:48px}}
+@media(max-width:960px){main{grid-template-columns:1fr}.side{padding:88px 20px 30px}h1{font-size:40px}.show{height:min(118vw,720px);min-height:460px;margin:0 12px 12px}.show h2{top:34px}.with svg{height:28px}.theme{top:20px;right:16px}#themeBtn{box-shadow:inset 0 0 0 1.500px #b9bac0}.alt{gap:10px}.alt button{font-size:16px;padding:0 4px}}
+</style>
+</head>
+<body>
+<main data-mode="in">
+<section class="side" aria-label="Your account"><div class="in"><form id="form" novalidate><h1 id="fT">Login</h1><p class="sub" id="hP">Login to access your account</p><p class="note" id="note" role="status" hidden></p>
+<div class="f"><label for="user">Email</label><div class="box"><input id="user" type="email" autocomplete="username" placeholder="you@example.com" aria-describedby="uMsg"></div><div class="msg" id="uMsg" role="alert"></div></div><div class="f" id="rowPass"><label for="password">Password</label><div class="box"><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="pMsg"><button id="eye" type="button" aria-label="Show password" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" aria-hidden="true"><path d="M2 11s3.200-6 9-6 9 6 9 6-3.200 6-9 6-9-6-9-6Z"/><circle cx="11" cy="11" r="2.700"/><path class="cut" d="M3.500 3.500l15 15"/></svg></button></div><div class="msg" id="pMsg" role="alert"></div></div><div class="row" id="rowKeep"><label class="keep"><input id="keep" type="checkbox">Remember me</label><button class="link" type="button" id="forgot">Forgot Password</button></div>
+<button class="go" id="go">Login</button><p class="foot"><span id="ask">Don't have an account?</span> <button class="link" type="button" id="swap">Sign up</button></p><div id="rowAlt"><div class="or">Or login with</div><div class="alt"><button type="button">Facebook</button><button type="button">Google</button><button type="button">Apple</button></div></div><p class="demo" style="margin-top:14px" id="demo">Demo: any details work. Use <b>wrong</b> as the password to see an error.</p></form>
+<div id="done" hidden><h1 id="dT" tabindex="-1" style="outline:0">You're logged in</h1><p class="sub">Your account would open here.</p><button class="go" id="again" type="button">Back to login</button></div></div></section>
+<section class="show" aria-label="About us"><img src="bloom.jpg" alt=""><h2>Start Your Journey<br>With Us</h2><div class="with"><p>We Work With</p><div role="img" aria-label="Four placeholder partner logos"><svg viewBox="0 0 96 36" fill="none" stroke="#fff" stroke-width="5"><circle cx="18" cy="18" r="13"/><circle cx="48" cy="18" r="13"/><circle cx="78" cy="18" r="13" fill="#fff"/></svg><svg viewBox="0 0 84 36" fill="#fff"><path d="M0 36 18 0h12L12 36ZM24 36 42 0h12L36 36ZM48 36 66 0h12L60 36Z"/></svg><svg viewBox="0 0 60 36" fill="none" stroke="#fff" stroke-width="5"><path d="M3 34V18a14 14 0 0 1 27 0 14 14 0 0 1 27 0V34M16 34V19M44 34V19"/></svg><svg viewBox="0 0 84 36" fill="#fff"><rect width="24" height="36" rx="12"/><rect x="30" y="0" width="24" height="16" rx="8"/><rect x="30" y="20" width="24" height="16" rx="8"/><rect x="60" width="24" height="36" rx="12"/></svg></div></div></section>
+<div class="theme"><button id="themeBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><span class="sw" id="curSw"></span><span id="curName"></span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg></button><div id="menu" role="menu" aria-label="Theme colour"></div></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),CFG={"themes": [["Indigo", "#3b39e3"], ["Blue", "#1a66dc"], ["Violet", "#7a35dd"], ["Pink", "#bf2c86"], ["Coral", "#c93f36"], ["Amber", "#a35c08"], ["Green", "#1c7a47"], ["Teal", "#0b757d"], ["Slate", "#465267"]], "hue": 241, "sat": 0.85, "wash": 0, "bright": false, "modes": {"in": ["Login", "Login to access your account", "Login", "Don't have an account?", "Sign up"], "up": ["Sign up", "Create your account in less than a minute", "Sign up", "Already have an account?", "Login"], "reset": ["Reset password", "Enter your email to get a reset link", "Send reset link", "Remembered it?", "Login"]}, "key": "bloom-theme"};
+/* ---------- themes: one base colour, the page and picture follow it ---------- */
+const TH=CFG.themes,rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const lum=h=>{const [r,g,b]=rgb(h).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const toward=(h,t)=>'#'+rgb(h).map(v=>Math.round(v+(t-v)*.05).toString(16).padStart(2,'0')).join('');
+const safe=h=>{if(CFG.bright)while((lum(h)+.05)/.055<6)h=toward(h,255);else while(1.05/(lum(h)+.05)<4.8)h=toward(h,0);return h}; // keeps text on the accent readable
+const hue=h=>{const [r,g,b]=rgb(h),M=Math.max(r,g,b),d=M-Math.min(r,g,b)||1;return((M===r?(g-b)/d:M===g?2+(b-r)/d:4+(r-g)/d)*60+360)%360};
+$('menu').innerHTML=TH.map(t=>`<button type="button" role="menuitemradio" aria-checked="false" data-n="${t[0]}"><span class="sw" style="--s:${t[1]}"></span>${t[0]}<svg class="tick" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></button>`).join('')+`<label><span class="sw any"></span>Custom colour<input type="color" value="${TH[0][1]}" aria-label="Custom colour"></label>`;
+function setTheme(n,c,keep){
+  const s=document.documentElement.style,first=n===TH[0][0],grey=n==='Slate';
+  s.setProperty('--c',safe(c));s.setProperty('--wash',CFG.wash&&!first&&!grey?CFG.wash:0);s.setProperty('--turn',first||grey||CFG.wash?'0deg':(hue(c)-CFG.hue+540)%360-180+'deg');s.setProperty('--sat',grey?.2:first||CFG.wash?1:CFG.sat);
+  $('curSw').style.setProperty('--s',c);$('curName').textContent=n;
+  document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-checked',b.dataset.n===n));
+  if(keep)try{localStorage.setItem(CFG.key,n==='Custom'?c:n)}catch{}
+}
+let saved='';try{saved=localStorage.getItem(CFG.key)||''}catch{}
+/^#[0-9a-f]{6}$/i.test(saved)?setTheme('Custom',saved):setTheme(...(TH.find(t=>t[0]===saved)||TH[0]));
+const btn=$('themeBtn'),menu=$('menu'),items=[...menu.querySelectorAll('button,input')];
+const open=v=>{menu.classList.toggle('open',v);btn.setAttribute('aria-expanded',v);if(v)setTimeout(()=>(menu.querySelector('[aria-checked=true]')||items[0]).focus({preventScroll:true}),30)};
+btn.onclick=()=>open(!menu.classList.contains('open'));
+menu.onclick=e=>{const b=e.target.closest('button');if(!b)return;setTheme(...TH.find(t=>t[0]===b.dataset.n),true);open(false);btn.focus()};
+menu.querySelector('input').oninput=e=>setTheme('Custom',e.target.value,true);
+menu.onkeydown=e=>{const i=items.indexOf(document.activeElement),n=items.length,j={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key];if(j!==undefined){e.preventDefault();items[j].focus()}else if(e.key==='Tab')open(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){open(false);btn.focus()}});
+addEventListener('pointerdown',e=>{if(!e.target.closest('.theme'))open(false)});
+
+/* ---------- form: log in, create account, reset ---------- */
+const MODES=CFG.modes,u=$('user'),p=$('password'),go=$('go'),form=$('form');
+let mode='in',busy=false,quick=false; // quick: Google and similar, no fields needed
+const err=(i,m,s)=>{$(m).textContent=s;i.setAttribute('aria-invalid',!!s)},clear=()=>{err(u,'uMsg','');err(p,'pMsg','')};
+function to(m){
+  const c=MODES[m];mode=m;clear();document.querySelector('main').dataset.mode=m;
+  $('fT').textContent=c[0];$('hP').textContent=c[1];go.textContent=c[2];$('ask').textContent=c[3];$('swap').textContent=c[4];
+  $('rowPass').hidden=m==='reset';if($('rowAlt'))$('rowAlt').hidden=m==='reset';$('rowKeep').hidden=$('demo').hidden=m!=='in';$('note').hidden=true;
+  p.autocomplete=m==='up'?'new-password':'current-password';form.hidden=false;$('done').hidden=true;u.focus({preventScroll:true});
+}
+$('swap').onclick=()=>to(mode==='in'?'up':'in');$('forgot').onclick=()=>to('reset');$('again').onclick=()=>to('in');
+u.addEventListener('input',()=>err(u,'uMsg',''));p.addEventListener('input',()=>err(p,'pMsg',''));
+$('eye').onclick=()=>{const s=p.type==='password';p.type=s?'text':'password';$('eye').setAttribute('aria-pressed',s);$('eye').setAttribute('aria-label',s?'Hide password':'Show password')};
+document.querySelectorAll('.alt button').forEach(b=>b.onclick=()=>{if(busy)return;quick=true;form.requestSubmit()});
+form.onsubmit=async e=>{
+  e.preventDefault();if(busy)return;clear();const fast=quick;quick=false;
+  if(!fast&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(u.value.trim()))err(u,'uMsg','Enter your full email, like you@company.com.');
+  if(!fast&&mode!=='reset'&&!p.value)err(p,'pMsg',mode==='up'?'Choose a password.':'Enter your password.');
+  const bad=form.querySelector('[aria-invalid=true]');if(bad)return bad.focus();
+  if(mode==='reset'){$('note').textContent='Demo only, nothing was sent. In the live app, a reset link would now be on its way.';$('note').hidden=false;return}
+  busy=true;form.inert=true;go.classList.add('busy');go.textContent=mode==='up'?'Creating account':'Logging in';
+  await new Promise(r=>setTimeout(r,1300));
+  busy=false;form.inert=false;go.classList.remove('busy');go.textContent=MODES[mode][2];
+  if(mode==='in'&&!fast&&p.value.toLowerCase()==='wrong'){err(p,'pMsg','That password doesn\'t match this account. Try again or reset it.');p.focus();p.select();return}
+  p.value='';form.hidden=true;$('done').hidden=false;$('dT').textContent=mode==='up'?'Account created':'You\'re logged in';$('dT').focus({preventScroll:true});
+};
+}
+</script>
+</body>
+</html>
