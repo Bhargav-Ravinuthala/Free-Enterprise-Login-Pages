@@ -19,56 +19,56 @@
 
 Every page except AI coding agents has a colour dropdown at the top right. Pick a preset or choose your own colour, and the page recolours straight away. Your choice is remembered on your next visit.
 
-<p align="center"><a href="https://claude.ai/artifact/USoEkaeHSVZCupCsP9AiYX"><img src="previews/_themes.gif" alt="The colour dropdown changing the rocket page from violet to blue, teal, green, amber, coral, pink and slate" width="100%"></a></p>
+<p align="center"><a href="https://claude.ai/artifact/SyBQVCkgnoazL45waKrMvo"><img src="previews/_themes.gif" alt="The colour dropdown changing the Flow sign in page from blue to teal, emerald, violet, magenta, crimson, amber and slate" width="100%"></a></p>
 
 Click a colour to see three pages in it:
 
 <details open>
 <summary><b>Violet</b></summary>
 <br>
-<img src="previews/_theme-violet.jpg" alt="Rocket, sunset stripes and party shapes pages in violet" width="100%">
+<img src="previews/_theme-violet.jpg" alt="Horizon prompt, product preview and liquid shapes pages in violet" width="100%">
 </details>
 
 <details>
 <summary><b>Blue</b></summary>
 <br>
-<img src="previews/_theme-blue.jpg" alt="Rocket, sunset stripes and party shapes pages in blue" width="100%">
+<img src="previews/_theme-blue.jpg" alt="Horizon prompt, product preview and liquid shapes pages in blue" width="100%">
 </details>
 
 <details>
 <summary><b>Teal</b></summary>
 <br>
-<img src="previews/_theme-teal.jpg" alt="Rocket, sunset stripes and party shapes pages in teal" width="100%">
+<img src="previews/_theme-teal.jpg" alt="Horizon prompt, product preview and liquid shapes pages in teal" width="100%">
 </details>
 
 <details>
 <summary><b>Green</b></summary>
 <br>
-<img src="previews/_theme-green.jpg" alt="Rocket, sunset stripes and party shapes pages in green" width="100%">
+<img src="previews/_theme-green.jpg" alt="Horizon prompt, product preview and liquid shapes pages in green" width="100%">
 </details>
 
 <details>
 <summary><b>Amber</b></summary>
 <br>
-<img src="previews/_theme-amber.jpg" alt="Rocket, sunset stripes and party shapes pages in amber" width="100%">
+<img src="previews/_theme-amber.jpg" alt="Horizon prompt, product preview and liquid shapes pages in amber" width="100%">
 </details>
 
 <details>
 <summary><b>Coral</b></summary>
 <br>
-<img src="previews/_theme-coral.jpg" alt="Rocket, sunset stripes and party shapes pages in coral" width="100%">
+<img src="previews/_theme-coral.jpg" alt="Horizon prompt, product preview and liquid shapes pages in coral" width="100%">
 </details>
 
 <details>
 <summary><b>Pink</b></summary>
 <br>
-<img src="previews/_theme-pink.jpg" alt="Rocket, sunset stripes and party shapes pages in pink" width="100%">
+<img src="previews/_theme-pink.jpg" alt="Horizon prompt, product preview and liquid shapes pages in pink" width="100%">
 </details>
 
 <details>
 <summary><b>Slate</b></summary>
 <br>
-<img src="previews/_theme-slate.jpg" alt="Rocket, sunset stripes and party shapes pages in slate" width="100%">
+<img src="previews/_theme-slate.jpg" alt="Horizon prompt, product preview and liquid shapes pages in slate" width="100%">
 </details>
 
 Preset names vary a little from page to page. To change them, edit the theme list in the page's script.
