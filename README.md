@@ -8,6 +8,8 @@
 
 <p align="center"><a href="#pick-a-colour">Pick a colour</a> | <a href="#gradients-and-shapes">Gradients and shapes</a> | <a href="#photo">Photo</a> | <a href="#3d-and-abstract">3D and abstract</a> | <a href="#product-previews">Product previews</a></p>
 
+<p align="center">If these pages save you time, please <b>star the repo</b> so other people can find it.</p>
+
 ## What you get
 
 - **One folder per design.** Each has an `index.html` with its own styles and script, plus its images if it uses any.
